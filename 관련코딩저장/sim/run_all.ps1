@@ -9,7 +9,7 @@ if (-not $zig) { $zig = (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packa
 if (-not $zig) { throw "zig 를 못 찾음. winget install zig.zig 후 PowerShell 을 새로 여세요." }
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $bad = 0
-foreach ($n in "sim_motion", "sim_doors") {
+foreach ($n in "sim_motion", "sim_doors", "sim_l298n") {
   Write-Host "=== 빌드 $n"
   & $zig c++ -std=c++17 -Wall -Wextra -Wno-unused-function -Wno-unused-variable -I. "$n.cpp" -o "$n.exe"
   if ($LASTEXITCODE -ne 0) { throw "$n 빌드 실패" }

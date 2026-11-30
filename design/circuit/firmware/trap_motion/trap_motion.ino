@@ -3,6 +3,8 @@
 //   1/4 스텝 400 걸음/mm (design/2026-11-16_XY_튜닝_체크리스트.md 3장), 스프링 146 서지 띠 거부 없앰 (11/14 mightyZAP으로 스프링 없음)
 // v0.4 (서현 Claude, CAP-AI-62, 2026-11-24): X·Y 모터 LM-NK1134 (리드 2) → NEMA17 + T8 리드 8 일체형 (승준 11/23, 내써팝)
 //   → 1/4 스텝 100 걸음/mm. 걸음 간격 값을 4배로 (속도 mm/s는 그대로: 기본 2, 최대 25, 원점 다시 닿기 1). 핀·명령·응답은 그대로
+// v0.4b (서현 Claude, CAP-AI-62, 2026-11-30 플랜B): DRV8825가 오기 전 책상 시연용 — X_L298N 1이면 X를 보유 L298N으로 (아래 'L298N' 절).
+//   기본 0 = DRV8825 그대로. 명령·응답·mm 단위 같음. 배선: design/2026-11-30_플랜B_책상데모_X축_배선_서현.md
 // (11/10 밤, CAP-AI-60) 교수님 피드백 '로드셀은 과함' → HX711·로드셀 없앰. 스프링 146(k 103.6 N/m)이 4.8 mm 눌리면(0.5 N)
 //   축 147의 걸쇠가 누름 스위치(KW11, NC 접점)를 누름 → 멈춤. 힘은 스위치 자리로 정함 (저울로 한 번 맞춤)
 // 작성: 서현 (Claude, CAP-AI-40, 2026-11-08). 바탕: control/firmware/trap_controller/trap_controller.ino v0.1 (승준 SJ-19)
@@ -82,6 +84,20 @@
 #define PEN_SLOW_MS_DEG   17       // 1°당 17 ms ≈ 59 °/s (인터페이스 정의서 구동기 4: 마지막 2 mm ≤ 60 °/s)
 #define PEN_FAST_MS       150      // SG90 0.1 s/60° + 여유 (trap_sim pen_up_s)
 
+// ---------------- L298N (플랜B 11/30) — X만, Y는 안 씀 ----------------
+// IN1 D3(PWM) · IN2 D7 = 코일 A (OUT1·2),  IN3 D11(PWM) · IN4 D8 = 코일 B (OUT3·4),  ENA·ENB 점퍼 빼고 둘 다 D12 (+ 10 kΩ로 GND: 리셋 중 꺼짐)
+// 반 걸음 (200 × 2 = 400/회전 ÷ 리드 8 = 50 반 걸음/mm) — 위치 셈은 그대로 100/mm로 두고 2 셈마다 코일 한 칸
+// L298N은 전류 제한이 없음 → IN을 31 kHz로 켰다/쉬었다(두 IN 같음 = 코일 단락, 전류가 천천히 줄어 듀티에 거의 비례).
+//   EN을 PWM 하면 꺼질 때 전류가 12 V로 되돌아가 빨리 0이 됨 → 듀티 60/255에선 거의 0 A라 IN 쪽을 씀
+//   코일 전압 ≈ 듀티/255 × 11.5 V − 2 V → 전류 = 그 ÷ 코일 Ω. 60 → 약 0.7 V (1.5 Ω이면 0.5 A) [추측: L298N 전압 강하 2 V 가정]
+#ifndef X_L298N
+#define X_L298N           0
+#endif
+#define L298N_DUTY        60
+#if X_L298N
+const uint8_t L_PWM[2] = {3, 11}, L_DIR[2] = {7, 8}, L_EN = 12;
+const int8_t HALF[8][2] = {{1,0},{1,1},{0,1},{-1,1},{-1,0},{-1,-1},{0,-1},{1,-1}};   // 코일 A·B: +1 / 0 / −1
+#endif
 const bool DIR_INV[3] = {false, false, false};   // +명령이 −로 가면 그 축을 true (튜닝표 4장 — 선은 안 바꿈)
 
 enum HomePhase { H_NONE = 0, H_SEEK, H_BACK, H_SLOW };
@@ -139,8 +155,22 @@ Axis* findAxis(const char* t) {
   return nullptr;
 }
 
+#if X_L298N
+void lPhase(const Axis& a) {                 // 지금 위치에 맞는 코일 칸 (DIR_INV면 거꾸로)
+  long p = DIR_INV[1] ? -a.pos : a.pos;
+  for (int k = 0; k < 2; k++) {
+    int8_t s = HALF[(p >> 1) & 7][k];        // +: PWM·LOW,  −: (255−PWM)·HIGH,  0: LOW·LOW
+    digitalWrite(L_DIR[k], s < 0 ? HIGH : LOW);
+    analogWrite(L_PWM[k], s > 0 ? L298N_DUTY : s < 0 ? 255 - L298N_DUTY : 0);
+  }
+}
+#endif
 void coils(Axis& a, bool on) {
   if (a.name == 'F') return;                 // F는 서보
+#if X_L298N
+  if (a.name == 'Y') return;                 // L298N 때 Y는 안 씀 (D11 = ENB)
+  if (a.name == 'X') { digitalWrite(L_EN, on ? HIGH : LOW); return; }   // L298N EN: HIGH = 켬 (DRV8825와 반대)
+#endif
   digitalWrite(a.pins[2], on ? LOW : HIGH);  // DRV8825 EN: LOW = 켬
 }
 float spm(const Axis& a) { return a.name == 'F' ? STEPS_PER_MM_F : STEPS_PER_MM; }
@@ -289,6 +319,10 @@ void homeStart(Axis& a) {
 
 // 한 걸음 (dir = +1/-1)
 void stepOnce(Axis& a, int dir) {
+#if X_L298N
+  if (a.name == 'Y') { a.pos += dir; return; }   // Y 없음 — 셈만
+  if (a.name == 'X') { a.pos += dir; lPhase(a); coils(a, true); return; }
+#endif
   coils(a, true);
   digitalWrite(a.pins[1], ((dir > 0) != DIR_INV[a.name == 'X' ? 1 : 2]) ? HIGH : LOW);
   digitalWrite(a.pins[0], HIGH); delayMicroseconds(STEP_PULSE_US); digitalWrite(a.pins[0], LOW);
@@ -520,14 +554,30 @@ void stepAxes() {
 
 void setup() {
   Serial.begin(115200);
+#if X_L298N
+#ifdef TCCR2B
+  TCCR2B = (TCCR2B & 0xF8) | 0x01;          // D3·D11 PWM 31 kHz (코일 전류가 고르게, 소리 안 들림)
+#endif
+  for (int k = 0; k < 2; k++) { pinMode(L_PWM[k], OUTPUT); pinMode(L_DIR[k], OUTPUT); }
+  pinMode(L_EN, OUTPUT);
+  coils(axes[1], false); lPhase(axes[1]);
+  pinMode(axes[1].sw, INPUT_PULLUP); pinMode(axes[2].sw, INPUT_PULLUP);   // Y 스위치도 풀업 (떠 있으면 HOME Y가 아무렇게나 끝남)
+#endif
   for (int i = 1; i < 3; i++) {
+#if X_L298N
+    if (true) continue;                    // X는 위에서, Y는 안 씀
+#endif
     for (int k = 0; k < 3; k++) pinMode(axes[i].pins[k], OUTPUT);
     coils(axes[i], false);                 // HOLD 기본 0 — 켤 때 코일 끔
     pinMode(axes[i].sw, INPUT_PULLUP);
   }
   // 펜 서보·바닥 서보는 붙이지 않음 (LIMP — mightyZAP은 펄스가 없으면 그 자리) — Pi가 PEN UP·HOME F를 보냄
   lastCmdMs = millis();
+#if X_L298N
+  reply("EVT READY trap_motion v0.4 L298N_X");
+#else
   reply("EVT READY trap_motion v0.4");
+#endif
 }
 
 void loop() {
