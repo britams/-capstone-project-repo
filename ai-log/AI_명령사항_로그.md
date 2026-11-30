@@ -1558,3 +1558,8 @@
   - UNO용 실제 컴파일 (컨테이너에 gcc-avr 7.3 + GitHub ArduinoCore-avr·Servo, -Wall): trap_motion 기본 13,500 B · X_L298N 1 13,906 B (RAM 968 B), trap_doors 12,228 B, 경고 0
   - PC 사본 맞춤: PC VM에서 GitHub compare + raw로 8068db7 → 6a09ced 바뀐 파일 (승준 도착 사진·조립 설명서 그림 포함 305개) — PC가 이전 판과 같은 것만 덮음 (충돌 0), 텍스트는 CRLF
   - 검증: 시뮬레이터·컴파일 [확실]. **실물 미검증**. 남은 결정: 모터 라벨 (정격 A·Ω) → L298N_DUTY·DRV8825 Vref, 승준이 책상 위 X축 (막대 + 캐리지 + 모터) 조립할지
+- **(11/30 15:21~15:45) 서현 "일단 라즈베리파이부터 세팅하자"** — 물어봄: Pi는 서현이 가짐, 모니터 없이 노트북 SSH
+  - 공식 문서 확인 (raspberrypi.com AI 소프트웨어·AI HAT+·AI 카메라, 2025-12-03 공지): Trixie 64-bit에서 AI HAT+ = `dkms` + `hailo-all` (DKMS로 드라이버 빌드), AI 카메라 = `imx500-all`, 확인 `hailortcli fw-control identify`
+  - 새 문서 `design/2026-11-30_라즈베리파이_세팅_서현.md` (준비물, Imager 맞춤 설정 — 호스트 chobeol-pi·사용자 chobeol·비번은 서현이 직접, 조립 순서 — 카메라 선 먼저, SSH, 업데이트, 확인표) + 스크립트 `관련코딩저장/pi_setup/pi_setup.sh` (패키지 → 레포 → 시뮬 3개 빌드 → Pi 시험 37·55 → 장치 확인)
+  - 찾은 것: 본 설계 카메라 = Camera Module 3 (디바이스마트 11/18, 미도착) → 그전엔 AI 카메라로 시험 (고정 초점이라 153.5 mm에서 흐릴 수 있음 [추측])
+  - 검증: 스크립트는 `bash -n`만 (Pi에서 아직 안 돌림 — 미검증). 남은 결정: VespAI를 HAT(HEF 변환)로 할지 Pi CPU로 할지
