@@ -17,8 +17,16 @@ SEC = {
     "D": ("XY 펜 장치", "#1565c0", "펜을 말벌 위로 옮기는 장치. 작업대에서 거의 다 만들고 프레임에 얹는다.", "2-② · 1"),
     "E": ("위판 · 카메라 · 라즈베리 파이", "#2e7d32", "맨 위 층에 카메라를 매달고 파이 선반을 단다.", "3 · 5-①"),
     "F": ("선 연결", "#ef6c00", "전원 줄과 아두이노 핀. 서현 배선표 (11/17)를 그림으로 옮긴 것.", "5-②"),
-    "G": ("나중 부품 (12/2 시연엔 없어도 됨)", "#757575", "상용 트랩, 통로 관, 깔때기, 포획통. 급이부 (설탕물 — 상자 4)는 이 설명서에 없다 (시연 뒤 서현 설계대로).", "2-① · 5-①"),
+    "G": ("나중 부품 (첫 시연엔 없어도 됨)", "#757575", "상용 트랩, 통로 관, 깔때기, 포획통. 급이부 (설탕물 — 상자 4)는 이 설명서에 없다 (시연 뒤 서현 설계대로).", "2-① · 5-①"),
     "H": ("마지막 점검", "#37474f", "전원을 넣기 전과 처음 켤 때 볼 것.", ""),
+}
+
+# 12/2 판 — 장 첫 쪽의 빨간 상자 (도착 반영)
+NOTICE = {
+    "B": "센서 쉴드는 지금 <b>실습실 것 1장</b>뿐 (주문한 2장은 아직) → <b>UNO ②에만</b> 꽂는다 (B2). 이 쉴드는 전원 나사 단자가 없다.",
+    "C": "학교 프린트 (300 · 112 · 176 · 202s · 203p)와 문판 112f · 170f · 176f는 왔다. <b>220 컵받침</b> (흰 아크릴 작은 띠)은 도착 확인이 안 됨 → 아크릴 봉투에서 찾고, 없으면 C11만 건너뜀.",
+    "D": "학교 프린트 <b>YA · YB · YM · XN · SV 5장이 아직 없다.</b> 이 판 없이 되는 것은 <b>D1 · D2 · D3 · D5 · D6</b> (캐리지 덩어리, 작업대)와 D16의 드라이버 보드를 197 판에 미리 얹어 두는 것뿐. 나머지는 판을 받고 순서대로.",
+    "E": "카메라 선 <b>500 mm (엘레파츠)는 아직</b> — 300 mm 선만 있다. 300 mm는 파이 선반 자리까지 약 40 mm 모자람 (E5).",
 }
 
 
@@ -192,7 +200,7 @@ PAGE_NO = [0]
 
 def page(body, cls="", sec=None):
     PAGE_NO[0] += 1
-    foot = '<div class="foot"><span>말벌 자동 마킹 트랩 · 조립 설명서 · 팀 초벌</span><span>%d</span></div>' % PAGE_NO[0]
+    foot = '<div class="foot"><span>말벌 자동 마킹 트랩 · 조립 설명서 (12/2 판) · 팀 초벌</span><span>%d</span></div>' % PAGE_NO[0]
     PAGES.append('<section class="page %s">%s%s</section>' % (cls, body, foot))
 
 
@@ -211,10 +219,12 @@ def step_page(s):
         badge = '<span class="pb">%d</span>' % (i + 1) if keys else '<span class="pb nob">%d</span>' % (i + 1)
         parts.append('<div class="pc">%s<div class="pimg">%s</div><div class="pq">×%d</div><div class="pn">%s</div></div>' % (badge, part_img(pid), qty, p["name"]))
     txt = "".join("<li>%s</li>" % t for t in s["text"])
-    notes = "".join('<div class="warn"><b>조심</b> %s</div>' % w for w in s["warns"]) + "".join('<div class="tip"><b>팁</b> %s</div>' % t for t in s["tips"])
-    later = '<div class="later">나중 — 12/2 시연엔 없어도 됨</div>' if s["later"] else ""
+    # '!'로 시작하는 조심 = 12/2 판 '꼭 조심' (굵은 빨간 상자)
+    notes = "".join(('<div class="warn hot"><b>⚠ 꼭 조심</b> %s</div>' % w[1:]) if w.startswith("!") else ('<div class="warn"><b>조심</b> %s</div>' % w) for w in s["warns"]) + "".join('<div class="tip"><b>팁</b> %s</div>' % t for t in s["tips"])
+    later = '<div class="later">나중 — 첫 시연엔 없어도 됨</div>' if s["later"] else ""
     ncol = 4 if len(parts) > 9 else 3
-    body = (header(s["id"], s["title"], s["place"], col, SEC[s["sec"]][0]) +
+    title = s["title"] + ('<span class="chg">12/2 바뀜</span>' if s.get("chg") else "")
+    body = (header(s["id"], title, s["place"], col, SEC[s["sec"]][0]) +
             '<div class="sgrid"><div class="sleft"><div class="simg"><img src="r/S_%s.png">%s%s</div><div class="notes">%s</div></div>'
             '<div class="sside"><div class="pbox"><div class="pbt">이번에 필요한 것</div><div class="pgrid c%d">%s</div></div>'
             '<ol class="stxt">%s</ol></div></div>') % (s["id"], ov, later, notes, ncol, "".join(parts), txt)
@@ -226,9 +236,10 @@ def section_page(sec):
     ss = [s for s in steps if s["sec"] == sec]
     lst = "".join('<li><b>%s</b> %s <span class="pl">%s</span></li>' % (s["id"], s["title"], s["place"]) for s in ss)
     img = '<img src="r/X_sec_%s.png">' % sec if os.path.exists(os.path.join(R, "X_sec_%s.png" % sec)) else ""
+    nt = ('<div class="secwarn"><b class="t">12/2 꼭 확인</b>%s</div>' % NOTICE[sec]) if sec in NOTICE else ""
     body = ('<div class="secp" style="--c:%s"><div class="secl"><div class="secn">%s</div><div class="secname">%s</div><p class="secd">%s</p>'
-            '%s<div class="secsteps"><div class="h">단계</div><ol>%s</ol></div></div><div class="secimg">%s<div class="cap">주황 = 이 장에서 붙일 부품</div></div></div>') % (
-        col, sec, name, desc, ('<p class="secbox">꺼낼 상자: <b>%s</b> (부품 분류표 상자 번호)</p>' % boxes) if boxes else "", lst, img)
+            '%s%s<div class="secsteps"><div class="h">단계</div><ol%s>%s</ol></div></div><div class="secimg">%s<div class="cap">주황 = 이 장에서 붙일 부품</div></div></div>') % (
+        col, sec, name, desc, ('<p class="secbox">꺼낼 상자: <b>%s</b> (부품 분류표 상자 번호)</p>' % boxes) if boxes else "", nt, ' class="cols2"' if len(ss) > 12 else "", lst, img)
     page(body, "secpage")
 
 
@@ -237,15 +248,55 @@ def cover():
     body = ('<div class="cover"><div class="cl"><div class="ctag">창의적종합설계 · 팀 초벌</div><h1>말벌 자동 마킹 트랩<br>조립 설명서</h1>'
             '<p class="csub">레고처럼 한 단계씩 — 그림의 <span class="or">주황색</span> 부품을 붙이면 된다.</p>'
             '<div class="cbox"><div class="h">순서</div><ol class="corder">'
+            '<li><b style="color:#b71c1c">12/2 먼저 읽기 · 꼭 조심</b></li>'
             '<li><b>준비</b> 보는 법 · 방향 · 공구 · 나사 1:1 · 기본 기술 · 부품 · 손볼 것</li>'
             '<li><b>A</b> 프레임</li><li><b>B</b> 데크 판과 전기 부품</li><li><b>C</b> 마킹실</li><li><b>D</b> XY 펜 장치</li>'
             '<li><b>E</b> 위판 · 카메라 · 파이</li><li><b>F</b> 선 연결</li><li><b>G</b> 나중 부품</li><li><b>H</b> 마지막 점검</li>'
             '<li><b>부록</b> 217 판 구멍 1:1 도안</li></ol></div>'
-            '<p class="cmeta">2026-11-24 · 이승준 (Claude와 정리)<br>기준 설계: 승준 PC FreeCAD <code>D5g_full_SJ1123_플라스틱판_NEMA17</code> — XY 모터 NEMA17 팬케이크, 판 6장 플라스틱 (11/23 최종). '
+            '<div class="cnew">12/2 판 — 12/1까지 도착한 부품을 반영 (센서 쉴드 1장 · 학교 XY 판 5장 아직 · 카메라 선 300 mm). 바뀐 쪽에는 파란 <span class="chg" style="margin:0">12/2 바뀜</span>, 꼭 지킬 것은 굵은 빨간 상자.</div>'
+            '<p class="cmeta">2026-12-02 판 (처음 판 2026-11-24) · 이승준 (Claude와 정리)<br>기준 설계: 승준 PC FreeCAD <code>D5g_full_SJ1123_플라스틱판_NEMA17</code> — XY 모터 NEMA17 팬케이크, 판 6장 플라스틱 (11/23 최종). '
             '그림은 모두 이 CAD에서 그대로 찍었다. 부품 수는 「부품 분류표」 (11/23)와 맞춤.</p></div>'
             '<div class="cr"><img src="r/X_cover.png"></div></div>')
     page(body, "coverpage")
 
+
+def readfirst():
+    rows = [("준비 (손볼 것)", "ok", "오늘", "217 판 구멍 4개 · T8 너트 줄질 — 재료 다 옴 (D장 전에)"),
+            ("A 프레임", "ok", "오늘", "프로파일 610 × 4 · 320 × 21 · 156 × 1, 브래킷 56, M5 × 8, 스프링너트 M5 — 다 옴. 먼저 개수 세기"),
+            ("B 데크 · 전기", "ok", "오늘", "센서 쉴드는 실습실 1장 → <b>UNO ②에만</b> (B2)"),
+            ("C 마킹실", "ok", "오늘", "220 컵받침만 찾아보기 — 없으면 C11만 건너뜀"),
+            ("D XY 펜 장치", "half", "일부만", "학교 프린트 <b>YA · YB · YM · XN · SV</b> 아직 → <b>D1 · D2 · D3 · D5 · D6</b>만. D4 (SV)부터는 판 받고"),
+            ("E 위판 · 카메라 · 파이", "ok", "오늘", "카메라 선 500 mm 아직 → 300 mm는 짧음 (E2 · E5)"),
+            ("F 선 연결", "half", "서현과", "쉴드 1장이라 배선이 조금 바뀜 (F1 · F2) — <b>서현 확인 전엔 전원 X</b>"),
+            ("G 나중", "gr", "—", "통로 관 110 · 172 · 174, 펌프걸이 144b는 아직 안 삼"),
+            ("H 점검 · 처음 켜기", "gr", "마지막", "서현과 같이 — 비상 정지 위에 손")]
+    t = "".join('<tr><td><b>%s</b></td><td><span class="st %s">%s</span></td><td>%s</td></tr>' % (a, c, b, d) for a, c, b, d in rows)
+    chg = ["<b>센서 쉴드</b> — 주문 2장은 품절로 나중 발송. 지금은 <b>실습실 쉴드 1장</b> (전원 나사 단자 · SEL 점퍼 없음 → V 줄 = UNO 5V). UNO ②에 꽂고, UNO ①은 쉴드 없이 점퍼선. <b>서보 빨강 · 갈색은 브레드보드 5 V 줄</b>로 (B2 · F1 · F2). 주문한 쉴드가 오면 11/24 판대로.",
+           "<b>드라이버 보드 ARD200928이 왔다</b> → 원래대로 보드에 DRV8825를 꽂는다 (D16). 11/30에 적은 '브레드보드에 직접 배선'은 안 씀.",
+           "<b>100 µF 콘덴서</b> (40개 옴) — 보드 VMOT 옆에 큰 원통 콘덴서가 없으면 VMOT–GND에 하나 (긴 다리 = +). 서현 확인 (F1).",
+           "<b>스프링너트 M4</b> — 봉지 라벨이 '30시리즈용'. 2020 홈에 들어가는지 먼저 끼워 본다 (D14).",
+           "<b>학교 프린트 XY 판 5장</b> — 학교에 PETG가 없어 PLA로 뽑기로 했고 아직 못 받음 → D장은 일부만.",
+           "<b>카메라 선</b> — 디바이스마트 300 mm만 옴. 엘레파츠 500 mm는 아직 (E2 · E5).",
+           "<b>케이블타이</b> — 안 샀음 (아이씨뱅큐 품절 뒤 '근처에서'로 남음) → 다이소 등에서.",
+           "<b>220 컵받침</b> — 아크릴 주문에 넣었지만 도착 확인이 안 됨 (C11)."]
+    must = [("top", "<b>전원은 맨 마지막.</b> 조립하는 동안 12 V 어댑터 · 파이 어댑터는 콘센트에서 빼 둔다."),
+            ("top", "<b>XL4015 2개</b>는 출력선을 잇기 전에 멀티미터로 ① <b>5.0 V</b> ② <b>7.4 V</b>. 처음엔 몇 V가 나올지 모른다 — 그대로 이으면 서보 · UNO가 탄다 (F1)."),
+            ("top", "<b>mightyZAP은 7.4 V만</b> (XL4015 ②). 5 V · 12 V에 잇지 않는다."),
+            ("top", "<b>DRV8825</b>: 꽂는 방향 (EN 핀 자리)을 보드 그림과 맞추고 사진 → 서현. 거꾸로 꽂고 켜면 바로 탄다. 전류 (Vref)는 모터를 잇기 전에 서현 값으로."),
+            ("", "모터 선 · 서보 선은 <b>전원을 끈 상태에서만</b> 꽂고 뺀다."),
+            ("top", "실습실 쉴드의 <b>V 줄 (= UNO 5V)</b>과 브레드보드 <b>+ 줄 (와고 5 V)</b>은 절대 잇지 않는다. 이어도 되는 것은 <b>GND (−)끼리만</b>."),
+            ("", "아크릴 · 3D 프린트 판: 와셔 받치고, 세게 조이지 않고, <b>록타이트 금지</b> (아크릴이 금 감). Ø2.5 태핑 구멍은 넓히지 않는다."),
+            ("", "217 판 드릴: <b>보안경</b>, 판은 클램프로 — 손으로 잡고 뚫지 않는다."),
+            ("", "처음 켤 때는 서현과 같이, 한 사람은 <b>비상 정지 위에 손</b>. 냄새 · 연기 · 윙 소리 → 바로 누른다."),
+            ("", "그림과 실물이 다르거나 모르겠으면 <b>멈추고 사진 → 서현</b>. 풀었다 다시 하는 게 더 오래 걸린다.")]
+    m = "".join('<li class="%s">%s</li>' % (c, x) for c, x in must)
+    body = (header("12/2", "먼저 읽기 — 받은 것 · 아직 없는 것 · 꼭 조심할 것", "", "#b71c1c", "오늘 조립 시작 전에 5분 · 12/1까지 도착한 부품 기준") +
+            '<div class="rf"><div><h3>장별로 — 오늘 할 수 있나</h3><table class="tb"><tr><th>장</th><th>오늘</th><th>메모</th></tr>%s</table>'
+            '<p class="rfnote">근거: 레포 <code>purchase/부품정리_2026-11-18.xlsx</code> (\'12-01 도착\' · \'11-29 도착\' · \'주문제작\'), <code>purchase/도착사진/</code>, '
+            '<code>docs/00_새채팅_인수인계_2026-11-30.md</code>. 쉴드 1장 배선은 11/30 정리한 안 (가능성 높음 — 서현 확인).</p></div>'
+            '<div><h3>바뀐 것 (11/24 판 → 오늘)</h3><ol class="rfl">%s</ol></div>'
+            '<div><h3 style="color:#b71c1c">꼭 조심할 것</h3><ol class="must">%s</ol></div></div>') % (t, "".join("<li>%s</li>" % c for c in chg), m)
+    page(body)
 
 def howto():
     cv = load_cam("X_top")
@@ -269,7 +320,8 @@ def howto():
               '<div class="lgi"><span class="placeeg">작업대</span><div>장치 밖 책상에서 따로 만든다 / <span class="placeeg">프레임</span> 장치에 바로 붙인다</div></div>'
               '<div class="lgi"><div class="warn mini"><b>조심</b></div><div>틀리면 부서지거나 다시 풀어야 하는 것</div></div>'
               '<div class="lgi"><div class="tip mini"><b>팁</b></div><div>알면 쉬워지는 것</div></div>'
-              '<div class="lgi"><div class="later mini">나중</div><div>12/2 시연엔 없어도 되는 단계 (G장)</div></div></div>') % arrow((10, 20), (110, 20), "#e53935", 8)
+              '<div class="lgi"><div class="warn hot mini"><b>⚠ 꼭 조심</b></div><div>12/2 판에서 더 세게 표시한 것 — 어기면 부품이 타거나 깨짐</div></div>'
+              '<div class="lgi"><div class="later mini">나중</div><div>첫 시연엔 없어도 되는 단계 (G장)</div></div></div>') % arrow((10, 20), (110, 20), "#e53935", 8)
     body = (header("준비", "이 설명서 보는 법 · 방향 약속", "", "#37474f") +
             '<div class="two"><div><h3>그림 읽는 법</h3>%s'
             '<h3>단계마다 하는 일</h3><ol class="stxt"><li>오른쪽 칸의 부품과 나사를 <b>먼저 다 꺼내</b> 개수를 센다.</li><li>그림과 같은 방향으로 장치를 돌려 놓는다 (그림 왼쪽 아래 방향 표시).</li><li>번호 순서대로 한다. 볼트는 처음엔 손으로만, 모양이 다 맞으면 꽉.</li><li>끝나면 그림과 같은지 본다 → 다음 쪽.</li></ol></div>'
@@ -292,7 +344,7 @@ def tools():
             '<tr><td>멀티미터</td><td>강압 모듈 전압 5.0 / 7.4 V (F장)</td></tr>'
             '<tr><td>마스킹테이프 · 네임펜</td><td>방향·이름표 (앞·오른쪽·UNO ①② 등)</td></tr>'
             '<tr><td>알코올 · 휴지 · 가위</td><td>폼 양면테이프 붙이기 전 닦기</td></tr>'
-            '<tr><td>케이블타이 · 작은 그릇 여러 개</td><td>선 묶기 · 나사 종류별로 나눠 담기</td></tr></table></div>'
+            '<tr><td>케이블타이 (<b style="color:#b71c1c">안 샀음 — 다이소 등</b>) · 작은 그릇 여러 개</td><td>선 묶기 · 나사 종류별로 나눠 담기</td></tr></table></div>'
             '<div><h3>시작 전에 약속</h3><ol class="stxt">'
             '<li><b>전원은 맨 마지막.</b> F장 끝 \'처음 켜기\' 전까지 어댑터를 꽂지 않는다.</li>'
             '<li>부품은 「부품 분류표」 상자 번호대로 나눠 두고, 각 장 첫 쪽에 적힌 상자를 꺼낸다.</li>'
@@ -424,7 +476,7 @@ def prep():
             '<div class="pp"><div class="ppt">1 · 217 판 (X 모터판) 구멍 4개</div><ol>'
             '<li>맨 뒤 <b>부록 1:1 도안</b>을 실제 크기 (100 %%)로 인쇄 → 50 mm 선을 자로 확인.</li>'
             '<li>점선대로 오려 판의 <b>모터가 붙는 면 (바깥 면)</b>에 원래 구멍 (검은 원)에 맞춰 붙인다.</li>'
-            '<li>빨간 십자 4곳을 센터펀치로 찍고 Ø2로 먼저 → Ø3.4로 뚫는다 (판은 클램프로 꽉).</li>'
+            '<li>빨간 십자 4곳을 센터펀치로 찍고 Ø2로 먼저 → Ø3.4로 뚫는다. <b style="color:#b71c1c">보안경 · 판은 클램프로 꽉 (손으로 잡지 않기)</b>.</li>'
             '<li><b>뒷면 (레일 쪽)</b>에서 위 2개 (③④)만 접시 (Ø6.6쯤) — M3 접시머리가 판과 평평하게.</li>'
             '<li>구멍 가장자리 거스러미를 큰 날로 살짝 돌려 없앤다.</li></ol></div>'
             '<div class="pp"><div class="ppt">2 · T8 황동 너트 2개 줄질</div>%s<ol>'
@@ -440,7 +492,8 @@ def prep():
             '<div class="pp"><div class="ppt">4 · 받으면 바로 잴 것</div><ol>'
             '<li><b>M4 접시머리 머리 지름</b> ≤ 8.4 mm — 앞쪽 1:1 원에 대 보기 (YB 혀 쪽 2개에 씀).</li>'
             '<li><b>모터 나사 길이</b>: 모터 앞면부터 끝까지 X 155 · Y 132 mm. Y가 <b>131 mm보다 짧으면</b> 서현에게 (펌웨어 Y 끝을 +17로). 길면 괜찮음.</li>'
-            '<li><b>T8 너트 구멍 간격</b>: XN · CP 판 구멍에 대 보고 맞는지.</li>'
+            '<li><b>T8 너트 구멍 간격</b>: XN · CP 판 구멍에 대 보고 맞는지 (XN은 받은 뒤).</li>'
+            '<li><b style="color:#b71c1c">스프링너트 M4 (라벨 \'30시리즈용\')</b> · M5 하나씩: 2020 홈에 넣고 90° 돌려 걸리는지 (D14 · A장).</li>'
             '<li><b>모터 앞 나사 구멍 깊이</b>: M3 나사가 바닥에 닿지 않는 길이 (판 3 mm + 구멍 깊이보다 짧게).</li></ol></div>'
             '</div>') % nut_file_svg()
     page(body)
@@ -459,37 +512,39 @@ def wiring():
             ("P08", "와고 12 V · GND", "XL4015 ② IN+ · IN−", "빨강·검정", "330"),
             ("P04", "DC 잭 −", "와고 GND", "검정", "180"),
             ("P09", "XL4015 ① OUT+ · OUT− (5.0 V)", "와고 5 V · GND", "빨강·검정", "280"),
-            ("P10", "와고 5 V · GND", "센서 쉴드 ① 나사 단자 V · G", "빨강·검정", "230"),
-            ("P11", "와고 5 V · GND", "센서 쉴드 ② 나사 단자 V · G", "빨강·검정", "280"),
+            ("P10 <span class=\"chg\">12/2</span>", "와고 5 V · GND", "브레드보드 <b>+ 줄 · − 줄</b> (서보 · 원점 스위치 전원)", "빨강·검정", "230"),
+            ("P11 <span class=\"chg\">12/2</span>", "UNO ① GND · UNO ② GND", "브레드보드 <b>− 줄</b> (GND 공통 — 5V 핀은 잇지 않음)", "검정 2", "280"),
             ("P12", "XL4015 ② OUT+ · OUT− (7.4 V)", "mightyZAP 선 IR-EW06 빨강 · 검정", "빨강·검정 (+연장)", "200+90")]
     t = "".join("<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % r for r in rows)
     body = (header("F1", "전원 줄 — 12 V 하나로 전부", "데크 위", col, SEC["F"][0]) +
-            '<div class="warn big"><b>먼저</b> XL4015 두 개의 전압부터: 어댑터 → 잭 → 퓨즈 → 비상 정지 → 와고 12 V까지만 잇고, XL4015 <b>입력만</b> 연결 → 전원 켜고 멀티미터로 보며 작은 나사를 돌려 ① <b>5.0 V</b>, ② <b>7.4 V</b> → 전원 끄고 그다음에 출력 선을 잇는다. 7.4 V를 5 V 부품에 잇거나 12 V를 서보에 이으면 바로 탄다.</div>'
+            '<div class="warn big hot"><b>⚠ 먼저</b> XL4015 두 개의 전압부터: 어댑터 → 잭 → 퓨즈 → 비상 정지 → 와고 12 V까지만 잇고, XL4015 <b>입력만</b> 연결 → 전원 켜고 멀티미터로 보며 작은 나사를 돌려 ① <b>5.0 V</b>, ② <b>7.4 V</b> → 전원 끄고 그다음에 출력 선을 잇는다. 7.4 V를 5 V 부품에 잇거나 12 V를 서보에 이으면 바로 탄다.</div>'
             + chain +
             '<table class="tb wt"><tr><th>번호</th><th>어디서</th><th>어디로</th><th>선</th><th>길이 mm</th></tr>%s</table>'
             '<div class="two small2"><div><h3>약속 (서현 회로 검사 통과한 규칙)</h3><ul class="stxt">'
             '<li>12 V를 쓰는 것은 모두 <b>비상 정지 뒤</b>에 — 비상 정지를 누르면 다 꺼짐.</li>'
-            '<li>7.4 V는 mightyZAP <b>만</b>. 5 V (+5V_B)는 서보·게이트·스위치.</li>'
-            '<li>UNO의 5V 핀과 +5V_B (와고 5 V)는 <b>잇지 않는다</b>. GND만 서로 잇는다.</li>'
+            '<li>7.4 V는 mightyZAP <b>만</b>. 5 V (+5V_B)는 서보·스위치 (12/2: 빛 게이트는 쉴드 V = UNO 5V).</li>'
+            '<li style="color:#b71c1c"><b>UNO의 5V 핀 (실습실 쉴드 V 줄도 같음)과 +5V_B (와고 5 V · 브레드보드 + 줄)는 잇지 않는다.</b> GND만 서로 잇는다.</li>'
+            '<li style="color:#b71c1c">드라이버 보드 VMOT 옆에 큰 원통 콘덴서가 없으면 <b>25 V 100 µF</b>를 VMOT–GND에. <b>띠 (−) 쪽 = GND</b> — 거꾸로 꽂으면 터진다.</li>'
             '<li>와고: 선을 8 mm 벗겨 레버 올리고 끝까지 넣고 레버 내림 → 살짝 당겨 안 빠지면 OK.</li>'
             '<li>나사 단자: 선을 벗겨 꼬은 뒤 넣고 조임. 잔 가닥이 옆 단자에 닿지 않게.</li></ul></div>'
             '<div><h3>파이 (라즈베리 파이 5)</h3><ul class="stxt"><li>전원은 따로 — 공식 27 W USB-C 어댑터.</li><li>USB A–B 선 2개: 파이 ↔ UNO ①, 파이 ↔ UNO ②.</li>'
-            '<li>카메라 FPC (500 mm, 12/01쯤 옴 — 그 전엔 300 mm 예비): 파이 CAM 단자 ↔ 카메라.</li></ul>'
-            '<p class="note">근거: 레포 <code>design/2026-11-17_회로_배선표_서현.md</code> (11/17 판). 길이 = 자를 길이 (어림 + 10 %%). 받고 확인할 것 (쉴드 SEL 점퍼, MOSFET 단자 이름, 드라이버 보드 핀 이름)은 서현 문서 4장.</p></div></div>') % t
+            '<li>카메라 FPC: 파이 CAM 단자 ↔ 카메라. <b>12/2: 300 mm만 있음</b> (약 40 mm 짧음) — 500 mm (엘레파츠) 오면 연결.</li></ul>'
+            '<p class="note">근거: 레포 <code>design/2026-11-17_회로_배선표_서현.md</code> (11/17 판). 길이 = 자를 길이 (어림 + 10 %%). 받고 확인할 것 (MOSFET 단자 이름, 드라이버 보드 핀 이름 · VMOT 콘덴서)은 서현 문서 4장. P10 · P11은 12/2 실습실 쉴드 1장 때문에 바꿈 (서현 확인).</p></div></div>') % t
     page(body, "wpage")
     u1 = [("D2", "mightyZAP 신호 (IR-EW06 흰 선)", "S01"), ("D6 · D7 · D8", "X 모터 STEP · DIR · EN → 드라이버 보드", "S02"),
-          ("D9 · D10 · D11", "Y 모터 STEP · DIR · EN → 드라이버 보드 (+ GND 1가닥)", "S02"), ("A0", "펜 서보 SG-90 (3핀 그대로)", "V01"),
-          ("A4", "X 원점 스위치 (G · V · S)", "S03"), ("A5", "Y 원점 스위치 (G · V · S)", "S04")]
+          ("D9 · D10 · D11", "Y 모터 STEP · DIR · EN → 드라이버 보드 (+ GND 1가닥)", "S02"), ("A0", "펜 서보 SG-90 — <b>12/2</b>: 주황 S → A0, 빨강 · 갈색 → 브레드보드 + · −", "V01"),
+          ("A4", "X 원점 스위치 — <b>12/2</b>: S → A4, V · G → 브레드보드 + · −", "S03"), ("A5", "Y 원점 스위치 — <b>12/2</b>: S → A5, V · G → 브레드보드 + · −", "S04")]
     u2 = [("D2", "레일 감지 — 같은 줄 V → 10 kΩ → S (비상 정지 누르면 LOW)", ""), ("D3 · D4 · D6", "MOSFET TRIG: Q1 LED 2 · Q4 게이트 송신 3 · Q3 펌프 (+ GND)", "S05"),
-          ("D9 · D10 · D11", "문 서보: 입구 112 · 격리 170 · 방생 176", "V02~V04"), ("A0 · A3 · A4", "빛 게이트 수신 G2 · G3b · G5 (3선: 흰 S · 빨강 V · 검정 G)", "G01~G03"),
+          ("D9 · D10 · D11", "문 서보: 입구 112 · 격리 170 · 방생 176 — <b>12/2</b>: 주황 S만 쉴드 S 핀, 빨강 · 갈색 → 브레드보드 + · −", "V02~V04"), ("A0 · A3 · A4", "빛 게이트 수신 G2 · G3b · G5 (3선: 흰 S · 빨강 V · 검정 G)", "G01~G03"),
           ("A1 · A2 · A5 의 V 핀만", "빛 게이트 송신 빨강 G2 · G3b · G5", "G01~G03"), ("—", "송신 검정 3가닥 → MOSFET Q4 OUT− (함께 조임)", "G04~G06")]
     t1 = "".join("<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>" % r for r in u1)
     t2 = "".join("<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>" % r for r in u2)
     body = (header("F2", "아두이노 핀 — 무엇을 어디에 꽂나", "데크 위", col, SEC["F"][0]) +
+            '<div class="warn hot"><b>⚠ 12/2 쉴드 1장</b> 실습실 쉴드는 <b>UNO ②에만</b>. UNO ①은 쉴드 없이 점퍼선으로 UNO 핀에 바로. 서보 4개 (펜 1 · 문 3)의 <b>빨강 · 갈색은 쉴드에 꽂지 않고</b> 브레드보드 + · − 줄로 (쉴드 V = UNO 5V라 서보를 못 버팀) — 서보 커넥터에 점퍼선 3가닥을 꽂아 나눈다 (주황 → 핀, 빨강 · 갈색 → 브레드보드). 빛 게이트는 쉴드에 그대로. (AI 판단 — 서현 확인 뒤 꽂기)</div>'
             '<p class="note">센서 쉴드의 3핀 줄 = <b>G (검정·갈색) · V (빨강) · S (신호)</b>. 서보 선은 갈색이 G 쪽. 꽂기 전에 UNO에 붙인 이름표 (① 움직임 / ② 문)를 다시 본다.</p>'
             '<div class="two"><div><h3>UNO ① — 움직임 (펌웨어 trap_motion v0.4)</h3><table class="tb"><tr><th>핀</th><th>꽂는 것</th><th>선 번호</th></tr>%s</table>'
             '<h3>드라이버 보드 → 모터</h3><table class="tb"><tr><td><b>X A1 A2 B1 B2</b></td><td>X 모터 4선 (M01)</td></tr><tr><td><b>Y A1 A2 B1 B2</b></td><td>Y 모터 4선 (M02, 빔과 같이 움직임 — 휨 고리)</td></tr></table>'
-            '<div class="warn"><b>조심</b> 모터 선은 전원을 끈 상태에서만 꽂고 뺀다. 드라이버 전류 (Vref)는 NEMA17 정격에 맞춰 서현 튜닝표대로.</div></div>'
+            '<div class="warn hot"><b>⚠ 꼭 조심</b> 모터 선은 전원을 끈 상태에서만 꽂고 뺀다. 드라이버 전류 (Vref)는 <b>모터를 잇기 전에</b> NEMA17 정격에 맞춰 서현 튜닝표대로.</div></div>'
             '<div><h3>UNO ② — 문 · 센서 · 조명 (trap_doors)</h3><table class="tb"><tr><th>핀</th><th>꽂는 것</th><th>선 번호</th></tr>%s</table>'
             '<h3>MOSFET 출력</h3><table class="tb"><tr><td><b>Q1</b></td><td>LED 모듈 2개 (카메라 판 양옆) — L01</td></tr><tr><td><b>Q3</b></td><td>펌프 (나중, 급이부) — L02</td></tr><tr><td><b>Q4</b></td><td>빛 게이트 송신 검정 3가닥 — G04~G06</td></tr></table>'
             '<div class="tip"><b>팁</b> 움직이는 선 (펜 서보 · Y 모터 · Y 원점)은 넉넉히 늘어뜨려 케이블타이로 고정점만 잡는다 — 빔을 끝에서 끝까지 밀어 보며 당기지 않는지 확인.</div></div></div>') % (t1, t2)
@@ -509,7 +564,9 @@ def final_check():
             '<li>마커 끝이 격자판 위, 뚜껑 컵 자리 확인.</li>'
             '<li>모든 볼트 조임 · 플라스틱 판은 시연 전날 다시.</li></ul>'
             '<h3>전기 확인 (어댑터 빼고)</h3><ul class="chk"><li>퓨즈 5 A가 꽂혀 있다.</li><li>비상 정지를 누르면 와고 12 V가 끊긴다 (멀티미터 통전).</li>'
-            '<li>XL4015 ① 5.0 V · ② 7.4 V로 맞춰 놓았다 (F1).</li><li>DRV8825 방향 · 모터 선 4가닥 확인 (사진 → 서현).</li></ul></div>'
+            '<li>XL4015 ① 5.0 V · ② 7.4 V로 맞춰 놓았다 (F1).</li><li>DRV8825 방향 · 모터 선 4가닥 확인 (사진 → 서현).</li>'
+            '<li><b>12/2</b> 실습실 쉴드 V 줄 ↔ 브레드보드 + 줄: 멀티미터 통전 <b>없음</b> (이어져 있으면 안 됨).</li>'
+            '<li><b>12/2</b> 100 µF 콘덴서 (넣었으면) 띠 쪽이 GND · 서보 빨강이 쉴드 V에 꽂혀 있지 않음.</li></ul></div>'
             '<div><h3>처음 켜기 (서현과 같이)</h3><ol class="stxt"><li>한 사람은 <b>비상 정지 위에 손</b>.</li>'
             '<li>파이 → UNO 두 개 USB, 펌웨어 trap_motion <b>v0.4</b> (100 걸음/mm) · trap_doors 올리기 (서현).</li>'
             '<li>12 V를 넣고 냄새·소리 이상하면 바로 비상 정지.</li><li>원점 찾기 → 1 mm 명령으로 실제 이동 재기 (서현 튜닝표).</li>'
@@ -532,6 +589,7 @@ def sources():
             '<li>XY 변경 (217 판 바깥 면, 접시머리, YB 혀, 줄질 2곳, 나사 M4 · M3): <code>design/2026-11-23_승준_XY마킹부_설계변경_설명.pdf</code>, <code>docs/2026-11-23_승준_XY모터_NEMA17_팬케이크_변경.md</code>.</li>'
             '<li>선 연결: <code>design/2026-11-17_회로_배선표_서현.md</code> (11/17 판 — 모터만 NEMA17로 바뀜, 핀은 같음).</li>'
             '<li>CAD에 없는 것 (실물 보고 정함): UNO 기둥 아래 고정 방식 (암-암/수-암), 게이트 송·수신 위아래, 혼 각도, 모터 앞 나사 길이, M4 접시 머리 지름, T8 너트 구멍 간격.</li>'
+            '<li><b>12/2 판</b> (도착 반영): <code>purchase/부품정리_2026-11-18.xlsx</code> \'12-01 도착\' · \'11-29 도착\' · \'구매목록\' · \'주문제작\' 시트, <code>purchase/도착사진/</code>, <code>docs/00_새채팅_인수인계_2026-11-30.md</code> (실습실 쉴드 1장 · ARD200928), <code>design/2026-11-17_회로_배선표_서현.md</code> (100 µF · P10 · P11). 쉴드를 UNO ②에 꽂는 것과 서보 전원을 브레드보드로 나누는 것은 AI 판단 — 서현 확인.</li>'
             '<li>시간 어림 · 조립 순서는 Claude 판단 (CAD에서 나사 머리·드라이버가 닿는 순서를 보고 정함) — 실물에서 더 쉬운 순서가 있으면 바꿔도 됨.</li></ul>')
     page(body)
 
@@ -540,7 +598,7 @@ CSS = open(os.path.join(BASE, "style.css"), encoding="utf-8").read()
 
 
 def build():
-    cover(); howto(); tools(); onetoone(); skills(); parts_pages(); prep()
+    cover(); readfirst(); howto(); tools(); onetoone(); skills(); parts_pages(); prep()
     for sec in "ABCDE":
         section_page(sec)
         for s in steps:
@@ -548,8 +606,9 @@ def build():
                 step_page(s)
     # F 선 연결
     page('<div class="secp" style="--c:%s"><div class="secl"><div class="secn">F</div><div class="secname">%s</div><p class="secd">%s</p>'
-         '<p class="secbox">꺼낼 상자: <b>5-②</b> · 전선 빨강·검정 10 m · 멀티미터</p><div class="secsteps"><div class="h">쪽</div><ol><li><b>F1</b> 전원 줄</li><li><b>F2</b> 아두이노 핀</li></ol></div></div>'
-         '<div class="secimg"><img src="r/X_demo.png"><div class="cap">12/2 시연 모양 (G장 빼고)</div></div></div>' % (SEC["F"][1], SEC["F"][0], SEC["F"][2]), "secpage")
+         '<p class="secbox">꺼낼 상자: <b>5-②</b> · 전선 빨강·검정 10 m · 멀티미터</p><div class="secwarn"><b class="t">12/2 꼭 확인</b>센서 쉴드 1장 (실습실) 때문에 <b>P10 · P11과 서보 · 원점 스위치 선이 바뀜</b> (파란 12/2 표시). <b>서현이 확인하기 전엔 전원을 넣지 않는다.</b></div>'
+         '<div class="secsteps"><div class="h">쪽</div><ol><li><b>F1</b> 전원 줄</li><li><b>F2</b> 아두이노 핀</li></ol></div></div>'
+         '<div class="secimg"><img src="r/X_demo.png"><div class="cap">첫 시연 모양 (G장 빼고)</div></div></div>' % (SEC["F"][1], SEC["F"][0], SEC["F"][2]), "secpage")
     wiring()
     section_page("G")
     for s in steps:

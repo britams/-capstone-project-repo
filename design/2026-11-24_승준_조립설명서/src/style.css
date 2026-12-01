@@ -127,3 +127,27 @@ img.sk { height: 30mm; display: block; margin: 2mm auto 0; }
 .chk { list-style: none; padding-left: 0; font-size: 9.5pt; line-height: 1.55; margin: 0; }
 .chk li::before { content: "☐  "; font-weight: 700; }
 .src { font-size: 10pt; }
+/* 12/2 판 — 꼭 조심 · 바뀜 표시 · 먼저 읽기 쪽 */
+.warn.hot { background: #ffcdd2; border: 0.6mm solid #b71c1c; border-left: 2.2mm solid #b71c1c; font-weight: 600; }
+.warn.hot b { color: #b71c1c; margin-right: 0; }
+.warn.hot > b:first-child { color: #fff; background: #b71c1c; padding: 0.2mm 1.6mm; border-radius: 0.8mm; margin-right: 1.5mm; }
+.chg { display: inline-block; vertical-align: middle; margin-left: 2.5mm; font-size: 9pt; font-weight: 800; color: #fff; background: #1565c0; padding: 0.4mm 2mm; border-radius: 1mm; }
+.secwarn { margin-top: 3mm; font-size: 10.5pt; line-height: 1.45; background: #ffcdd2; border: 0.6mm solid #b71c1c; border-left: 2.5mm solid #b71c1c; border-radius: 1.5mm; padding: 2mm 3mm; }
+.secwarn b.t { color: #fff; background: #b71c1c; padding: 0.2mm 1.6mm; border-radius: 0.8mm; margin-right: 1.5mm; }
+.rf { display: grid; grid-template-columns: 1.08fr 0.95fr 1.05fr; gap: 3.5mm; }
+.rf h3 { margin: 0 0 1.5mm; font-size: 11.5pt; }
+.rf .tb { font-size: 8.4pt; }
+.rf .tb td, .rf .tb th { padding: 0.9mm 1.4mm; line-height: 1.3; }
+.st { display: inline-block; font-weight: 900; font-size: 8pt; padding: 0.2mm 1.4mm; border-radius: 0.8mm; color: #fff; white-space: nowrap; }
+.st.ok { background: #2e7d32; } .st.no { background: #b71c1c; } .st.half { background: #ef6c00; } .st.gr { background: #757575; }
+.rfl { margin: 0; padding-left: 4.5mm; font-size: 8.6pt; line-height: 1.38; }
+.rfl li { margin-bottom: 1.1mm; }
+.must { counter-reset: m; list-style: none; padding: 0; margin: 0; }
+.must li { counter-increment: m; position: relative; background: #ffebee; border-left: 1.6mm solid #b71c1c; border-radius: 1mm; padding: 1mm 2mm 1mm 7.5mm; margin-bottom: 1.2mm; font-size: 8.6pt; line-height: 1.33; }
+.must li::before { content: counter(m); position: absolute; left: 1.4mm; top: 1mm; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: #b71c1c; color: #fff; font-weight: 900; font-size: 7.5pt; text-align: center; line-height: 4.6mm; }
+.must li.top { background: #ffcdd2; font-weight: 600; }
+.rfnote { font-size: 7.8pt; color: #607d8b; margin-top: 1.5mm; line-height: 1.4; }
+.cnew { background: #ffcdd2; border: 0.5mm solid #b71c1c; border-radius: 1.5mm; padding: 1.5mm 3mm; font-size: 10pt; font-weight: 700; color: #b71c1c; margin-top: 3mm; }
+.secsteps ol.cols2 { columns: 2; column-gap: 5mm; font-size: 9.8pt; line-height: 1.55; }
+.secsteps ol.cols2 li { break-inside: avoid; }
+.secsteps ol.cols2 .pl { white-space: nowrap; font-size: 8pt; margin-left: 1.5mm; }
