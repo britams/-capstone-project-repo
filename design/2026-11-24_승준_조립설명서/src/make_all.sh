@@ -2,6 +2,7 @@
 # 그림(r/)이 있을 때 PDF 전체 다시 만들기.  사용: bash make_all.sh <레포 경로> <출력 PDF>
 set -e
 cd "$(dirname "$0")"
+python3 cardboard_tpl.py "$PWD/tpl.html" && python3 make_pdf.py "$PWD/tpl.html" "$PWD/cardboard_tpl.pdf"   # 부록 2 (12/2 오후)
 python3 build.py
 python3 make_pdf.py "$PWD/manual.html" "$PWD/manual_body.pdf"
 python3 check_overflow.py     # [] 이면 잘린 글·깨진 그림 없음

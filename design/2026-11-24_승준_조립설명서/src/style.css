@@ -151,3 +151,15 @@ img.sk { height: 30mm; display: block; margin: 2mm auto 0; }
 .secsteps ol.cols2 { columns: 2; column-gap: 5mm; font-size: 9.8pt; line-height: 1.55; }
 .secsteps ol.cols2 li { break-inside: avoid; }
 .secsteps ol.cols2 .pl { white-space: nowrap; font-size: 8pt; margin-left: 1.5mm; }
+/* 12/2 오후 — 종이박스 판 (주황) */
+.chg.pm { background: #e65100; }
+.warn.hot.pm { background: #ffe0b2; border-color: #e65100; border-left-color: #e65100; }
+.warn.hot.pm b { color: #bf360c; }
+.warn.hot.pm > b:first-child { color: #fff; background: #e65100; }
+.pmrow td { background: #fff3e0; }
+.pmtag { display: inline-block; font-size: 7.5pt; font-weight: 800; color: #fff; background: #e65100; padding: 0 1.4mm; border-radius: 0.8mm; margin-right: 1mm; }
+.cb { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 5mm; }
+.cb img { display: block; max-width: 100%; max-height: 148mm; margin: 0 auto; border: 0.3mm solid #cfd8dc; }
+.cb ol { margin: 0 0 1.5mm; padding-left: 5mm; font-size: 9.2pt; line-height: 1.38; }
+.cb .warn, .cb .tip { font-size: 8.8pt; }
+.cb ol li { margin-bottom: 1.2mm; }

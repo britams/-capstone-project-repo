@@ -8,7 +8,8 @@ base = os.path.dirname(os.path.abspath(__file__))
 body = PdfReader(os.path.join(base, "manual_body.pdf"))
 app = PdfReader(os.path.join(repo, "design/2026-11-23_XY모터_NEMA17/2026-11-23_승준_판구멍_1대1도안.pdf"))
 w = PdfWriter()
-for p in list(body.pages) + list(app.pages):
+app2 = PdfReader(os.path.join(base, "cardboard_tpl.pdf"))   # 12/2 오후 — 종이박스 판 5장 1:1 도안 (cardboard_tpl.py)
+for p in list(body.pages) + list(app.pages) + list(app2.pages):
     w.add_page(p)
 w.add_metadata({"/Title": "말벌 자동 마킹 트랩 — 조립 설명서", "/Author": "팀 초벌 · 이승준 (Claude와 정리)",
                 "/Subject": "레고식 단계별 조립 설명서 — FreeCAD D5g_full_SJ1123_플라스틱판_NEMA17 기준"})

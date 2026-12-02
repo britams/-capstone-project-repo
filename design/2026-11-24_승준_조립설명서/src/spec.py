@@ -472,7 +472,7 @@ step(id="D3", sec="D", title="ㄱ자 브래킷 2개 + 안내판 SP", place="작�
            "CP 쪽: CP 앞에서 M3 × 8 둥근머리 → 브래킷 → M3 너트 (2곳).",
            "안내판 SP를 브래킷의 짧은 다리에 대고 (세로 홈 2개가 위아래로), SP 바깥 (왼쪽)에서 나사: 위 = M3 × 8 둥근머리, <b>아래 = M3 × 8 접시머리</b> + 너트."],
      warns=["아래 나사는 꼭 접시머리 — 펜 홀더 HV가 그 위를 미끄러진다."])
-step(id="D4", chg=True, sec="D", title="서보판 SV + 펜 서보 SG-90", place="작업대", ctx="car",
+step(id="D4", chg="pm", sec="D", title="서보판 SV + 펜 서보 SG-90", place="작업대", ctx="car",
      new=CAR4, off={"sp_set": (0, 0, 0), "spsv_standoffs": (25, 0, 0), "sv_pan": (75, 0, 0), "PL_SV_PETG": (50, 0, 0),
                     "P205_z_servo_SG90": (0, 0, -45), "P205s_z_servo_spline": (0, 0, -45), "XYn100": (75, 0, -45)},
      d=CARB, focus=CAR1 + CAR3 + CAR4,
@@ -482,7 +482,7 @@ step(id="D4", chg=True, sec="D", title="서보판 SV + 펜 서보 SG-90", place=
            "오른쪽으로 나온 무두볼트에 M3 × 10 암-암 기둥 3개를 돌려 끼운다.",
            "SG-90을 SV 판 칸에 끼우고 (축이 왼쪽, SP 창문 쪽), SV 오른쪽에서 M2 × 8 → 서보 귀 → M2 너트 2곳.",
            "SV를 기둥 3개에 대고 M3 × 6 둥근머리 3개."],
-     warns=["!12/2: <b>SV 판 (학교 프린트)이 아직 없다.</b> 무두볼트 · 기둥 (1 · 2번)까지만 하고 멈춘다 → D5 · D6을 먼저 하고, SV를 받으면 3 · 4번."],
+     warns=["@SV는 D0에서 만든 종이 판. 서보 귀 M2 × 8은 너트가 끝까지 물리는지 보고, 모자라면 키트의 더 긴 M2. 기둥에 대는 M3 × 6 밑에는 M3 와셔."],
      tips=["SG-90 축이 SP의 네모 창으로 나와 왼쪽에서 보여야 한다."])
 step(id="D5", sec="D", title="홀더판 HV + 마커 클립 2개", place="작업대", ctx="hv",
      new=HV, off={"C203p": (-30, 0, 0), "clip_screws": (0, 0, 0)}, d=CARD, focus=HV,
@@ -499,25 +499,25 @@ step(id="D6", sec="D", title="HV를 SP에 — 어깨 볼트", place="작업대",
            "너트는 손으로 끝까지 — 어깨 끝이 SP에 닿으면 멈춘다. HV를 손가락으로 올렸다 놓아 <b>스르륵 내려오는지</b> 본다.",
            "HV를 맨 아래로 내린 채, SG-90 축에 혼을 끼운다 — 혼이 HV 밑 모서리 바로 아래에 오는 각도."],
      warns=["펜을 드는 각도는 60° 넘게 하지 않는다 (마커 끝이 카메라 렌즈에 닿음 — 틈 9.5 mm). 각도는 서현 펌웨어로 맞춤."])
-step(id="D7", chg=True, sec="D", title="빔판 YA · YB + 베어링 블록 SC08UU", place="작업대", ctx="beam",
+step(id="D7", chg="pm", sec="D", title="빔판 YA · YB + 베어링 블록 SC08UU", place="작업대", ctx="beam",
      new=BEAM_A + BEAM_B, off={"sc8uu_A": (0, -35, 0), "sc_csk_A": (0, 30, 0), "sc8uu_B": (0, 35, 0), "sc_csk_B": (0, -30, 0)},
      d=(-1, 0.55, -0.45), focus=BEAM_A + BEAM_B,
      parts=[("ya", 1, ["PL_YA_PETG"]), ("yb", 1, ["PL_YB_PETG"]), ("sc8uu", 2, ["sc8uu_A", "sc8uu_B"]), ("m4x10c", 8, ["sc_csk_A", "sc_csk_B"])],
      text=["SC08UU 블록을 YA 판 <b>바깥 (앞)</b>, 다른 하나를 YB 판 <b>바깥 (뒤)</b> 위쪽에 대어 구멍 4개를 맞춘다.",
            "판 <b>안쪽 면</b> (접시 구멍이 오목한 쪽)에서 M4 × 10 접시머리 4개씩 블록 나사 구멍에 조인다 (모두 8개).",
            "YB에서 혀를 깎은 쪽 (왼쪽, SP가 지나가는 쪽) 2개는 <b>머리 지름 8.4 mm 이하</b>인 것만 (준비 작업 4의 1:1 원)."],
-     warns=["12/2: YA · YB (학교 프린트)를 받은 뒤 — 여기부터 D15까지는 판이 와야 한다.", "접시머리가 판 안쪽 면보다 튀어나오면 캐리지가 걸린다."])
-step(id="D8", sec="D", title="X 너트판 XN — T8 너트 · Y 원점 스위치 · YA에 잇기", place="작업대", ctx="beam",
+     warns=["@YA · YB는 종이 판. <b>도안 붙인 면 = 안쪽</b> (접시머리 쪽 · 도안의 빨간 점). 접시머리는 와셔 없이, 머리가 종이에 묻힐 만큼만 조인다 (더 조이면 찢어짐).", "접시머리가 판 안쪽 면보다 튀어나오면 캐리지가 걸린다."])
+step(id="D8", chg="pm", sec="D", title="X 너트판 XN — T8 너트 · Y 원점 스위치 · YA에 잇기", place="작업대", ctx="beam",
      new=XN + XNL, off={"PL_Xnut_T8": (-30, 0, 0), "PL_XN_M3x6": (-55, 0, 0), "HS_227y_home_switch_Y": (-30, 0, 15), "XYn114": (-30, 0, 15),
                         "HS_227ys_switch_screws_Y": (-30, 0, 15), "beamL": (0, 0, -30), "beamL_bolts": (0, 0, -30)},
      d=(1, 0.8, -0.45), focus=BEAM_A + XN + XNL,
-     parts=[("xn", 1, ["PL_XN_PETG"]), ("t8nut", 1, ["PL_Xnut_T8"]), ("m3x6s", 2, ["PL_XN_M3x6"]), ("vlt", 1, ["XYn114"]),
-            ("m3x10", 1, None), ("nsp3", 1, None), ("n3", 1, None), ("lbr", 1, ["beamL"]), ("m5x12", 2, ["beamL_bolts"]), ("n5", 2, None)],
-     text=["X T8 너트 (준비 작업 2에서 위를 1.5 mm 평평하게 간 것): 몸통을 XN 가운데 구멍 (Ø10.5)에 왼쪽에서 넣고, 플랜지 구멍 2개로 XN의 Ø2.5 구멍에 <b>M3 × 6 렌치볼트</b>를 바로 돌려 넣는다 (플라스틱에 나사산이 생김). 갈아 낸 평평한 면이 <b>위</b>.",
+     parts=[("xn", 1, ["PL_XN_PETG"]), ("t8nut", 1, ["PL_Xnut_T8"]), ("m3x12", 2, ["PL_XN_M3x6"]), ("w3", 2, None), ("vlt", 1, ["XYn114"]),
+            ("m3x10", 1, None), ("nsp3", 1, None), ("n3", 3, None), ("lbr", 1, ["beamL"]), ("m5x12", 2, ["beamL_bolts"]), ("n5", 2, None)],
+     text=["X T8 너트 (준비 작업 2에서 위를 1.5 mm 평평하게 간 것): 몸통을 XN 가운데 구멍 (Ø10.5)에 왼쪽에서 넣고, 플랜지 구멍 2개로 XN 구멍에 <b>M3 × 12 + 반대쪽 와셔 · M3 너트</b> (종이 판엔 나사산이 안 생김 — 학교 판이 오면 M3 × 6만). 갈아 낸 평평한 면이 <b>위</b>.",
            "Y 원점 스위치: XN 오른쪽에서 M3 × 10 → XN → 나일론 스페이서 3 mm → 스위치 기판 → M3 너트. 레버가 뒤쪽을 본다.",
            "L 브래킷으로 XN 아래 끝과 YA 아래 끝을 직각으로: M5 × 12 + M5 너트 2개."],
-     warns=["XN의 Ø2.5 구멍은 드릴로 넓히지 않는다 — 나사가 헛돈다."])
-step(id="D9", sec="D", title="Y 봉 2개 + 캐리지 → YA · YB 사이에", place="작업대", ctx="beam",
+     warns=["@XN은 종이 판. 플랜지 너트 2개가 가운데 X 나사 자리에 닿지 않는지 본다 — 닿으면 멈추고 서현에게. 스위치 M3 × 10이 너트 밖으로 안 나오면 M3 × 12.", "(학교 판일 때) XN의 Ø2.5 구멍은 드릴로 넓히지 않는다 — 나사가 헛돈다."])
+step(id="D9", chg="pm", sec="D", title="Y 봉 2개 + 캐리지 → YA · YB 사이에", place="작업대", ctx="beam",
      new=YRODS + CAR_ALL, merge=["car"], off={"rodend_A": (0, -45, 0), "rodend_B": (0, 45, 0)},
      d=(-1, 0.55, -0.45), focus=BEAM_A + BEAM_B + YRODS + CAR_ALL + XN,
      parts=[("yrod", 2, ["B2_113"]), ("m4x10c", 4, ["rodend_A", "rodend_B"])],
@@ -525,15 +525,16 @@ step(id="D9", sec="D", title="Y 봉 2개 + 캐리지 → YA · YB 사이에", pl
            "방향: 베어링 날개 면이 YA 쪽 (앞), 펜 홀더 HV가 왼쪽.",
            "봉 앞 끝을 YA 아래쪽 구멍 2개에, 뒤 끝을 YB 구멍 2개에 대고 판 <b>바깥</b>에서 M4 × 10 접시머리 (4개)를 봉 끝 암나사에 조인다.",
            "캐리지를 손으로 끝에서 끝까지 밀어 본다 — 같은 힘으로 걸림 없이."],
+     warns=["@봉 끝 접시머리 4개도 와셔 없이. 종이 판은 세게 조이면 봉이 비뚤어진다 — 캐리지가 걸림 없이 갈 만큼만."],
      tips=["빡빡하면 봉 끝 나사 4개를 살짝 풀고 캐리지를 몇 번 왕복한 뒤 다시 조인다."])
-step(id="D10", chg=True, sec="D", title="Y 모터판 YM + Y 모터", place="작업대", ctx="ym",
+step(id="D10", chg="pm", sec="D", title="Y 모터판 YM + Y 모터", place="작업대", ctx="ym",
      new=YM1, off={"ym_csk": (0, -60, 0), "PL_Ymotor_N17": (0, -50, 0), "PL_Ymotor_M3": (0, 25, 0)},
      d=(-1, -0.25, -0.35), focus=YM1,
      parts=[("ym", 1, ["PL_YM_PETG"]), ("so_ym", 3, ["ym_standoffs"]), ("m3x8c", 3, ["ym_csk"]), ("nemaY", 1, ["PL_Ymotor_N17"]), ("m3mot", 3, ["PL_Ymotor_M3"])],
      text=["기둥 3개 만들기: M-15 (수-암)의 수나사를 F-25 (암-암)에 돌려 이어 40 mm.",
            "YM 판 <b>앞면</b> (모터 붙는 면, 접시 구멍이 오목한 면)에서 M3 × 8 접시머리 3개로 기둥 3개를 YM에 단다 — 모터 밑에 깔리므로 <b>먼저</b>.",
            "NEMA17 (Y, 나사 132)의 둥근 턱을 YM 가운데 구멍 (Ø22.5)에 앞에서 끼우고, YM 뒤 (기둥 쪽)에서 M3 3개 (4번째 구멍은 없음)."],
-     warns=["12/2: YM (학교 프린트, PLA)을 받은 뒤. PLA는 모터 열에 무를 수 있다 — 시험할 때 모터가 뜨거우면 멈추고 서현에게.", "모터 나사가 모터 구멍 바닥에 닿으면 판이 덜 조여진다 — 판이 흔들리면 한 치수 짧은 나사."])
+     warns=["@YM은 종이 판. <b>도안 붙인 면 = 앞</b> (모터 붙는 면). 모터 M3 머리 밑에 M3 와셔. 모터 무게로 판이 처지면 기둥 · 모터 나사를 한 번 더 (세게는 말고).", "모터 나사가 모터 구멍 바닥에 닿으면 판이 덜 조여진다 — 판이 흔들리면 한 치수 짧은 나사."])
 step(id="D11", sec="D", title="Y 나사를 캐리지 너트에 감고 YA에 고정", place="작업대", ctx="beam",
      new=YM2 + YM1, merge=["ym"], off=dict(offs(YM1, (0, -60, 0)), PL_Yscrew_T8=(0, -60, 0), ym_pan=(0, 35, 0)),
      d=(-1, -0.25, -0.35), focus=YM1 + BEAM_A + CAR_ALL,
@@ -551,7 +552,7 @@ step(id="D12", sec="D", title="X 봉 2개 + 봉 받침 SK08 4개", place="작업
            "봉 양 끝에 SK08 받침을 끼운다 — 받침 바닥 (구멍 2개)이 아래.",
            "봉 끝이 받침 밖으로 나온 길이를 양쪽 같게 하고, SK08 조임 나사는 <b>아직 살짝만</b>."],
      tips=["이제 XY 덩어리 완성! 빔을 봉 위에서 밀어 봐서 부드러운지 본다."])
-step(id="D13", sec="D", title="XY 덩어리를 갠트리 레일 위에", place="프레임",
+step(id="D13", chg="pm", sec="D", title="XY 덩어리를 갠트리 레일 위에", place="프레임",
      new=XY_ALL + SKB, merge=["beam"], off=dict(offs(XY_ALL, (0, 0, 110)), B1_112=(0, 0, 160)),
      d=(-1, 1, -0.75), focus=XY_ALL + ["P100b_rail_gantry_yp170", "P100d_gantry_rail_xm18"], hide=TOPR + HB,
      parts=[("m5x10", 8, ["B1_112"]), ("sn5", 8, None)],
@@ -559,7 +560,7 @@ step(id="D13", sec="D", title="XY 덩어리를 갠트리 레일 위에", place="
            "XY 덩어리를 위에서 내려 SK08 4개를 두 레일 위에 얹는다 (Y 모터가 앞).",
            "자리: 앞 봉 중심이 앞 레일 안쪽 면에서 <b>90 mm</b>, 뒤 봉 중심이 뒤 레일 안쪽 면에서 <b>88 mm</b>.",
            "M5 × 10 8개를 살짝 → 빔을 왼쪽 끝 ↔ 오른쪽 끝까지 밀어 보며 가장 부드러운 자리에서 꽉 → SK08 조임 나사도 조인다."],
-     warns=["위 가로대 (E1)를 달기 전에 해야 위로 넣을 수 있다."])
+     warns=["@XY 덩어리는 <b>봉 (쇠)을 잡고</b> 든다 — 종이 판을 잡으면 휜다. 빔을 밀어 볼 때도 판 말고 SC08UU 블록을 민다.", "위 가로대 (E1)를 달기 전에 해야 위로 넣을 수 있다."])
 step(id="D14", sec="D", title="X 모터 + 모터판 217", place="프레임 오른쪽 바깥",
      new=XMOT, off={"PL_217_moved": (60, 0, 0), "PL_Xmotor_N17": (60, 0, 0), "PL_Xmotor_M3low": (60, 0, 0), "PL_Xscrew_T8": (60, 0, 0), "PL_217_M4": (100, 0, 0)},
      d=(-1, 0.6, -0.4), focus=XMOT + ["P100b_rail_gantry_yp170", "PL_XN_PETG", "PL_Xnut_T8"], hide=TOPR + HB,

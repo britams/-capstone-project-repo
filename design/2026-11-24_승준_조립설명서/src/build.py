@@ -25,7 +25,7 @@ SEC = {
 NOTICE = {
     "B": "센서 쉴드는 지금 <b>실습실 것 1장</b>뿐 (주문한 2장은 아직) → <b>UNO ②에만</b> 꽂는다 (B2). 이 쉴드는 전원 나사 단자가 없다.",
     "C": "학교 프린트 (300 · 112 · 176 · 202s · 203p)와 문판 112f · 170f · 176f는 왔다. <b>220 컵받침</b> (흰 아크릴 작은 띠)은 도착 확인이 안 됨 → 아크릴 봉투에서 찾고, 없으면 C11만 건너뜀.",
-    "D": "학교 프린트 <b>YA · YB · YM · XN · SV 5장이 아직 없다.</b> 이 판 없이 되는 것은 <b>D1 · D2 · D3 · D5 · D6</b> (캐리지 덩어리, 작업대)와 D16의 드라이버 보드를 197 판에 미리 얹어 두는 것뿐. 나머지는 판을 받고 순서대로.",
+    "D": "<span class=\"pmtag\">12/2 오후</span>학교 프린트 <b>YA · YB · YM · XN · SV 5장</b>이 아직 없어 <b>종이박스로 임시 판</b>을 만든다 → <b>D0</b> (다음 쪽)에서 먼저 만들고 D1부터 순서대로. 학교 판이 오면 D4 · D7 ~ D11의 판만 바꾼다.",
     "E": "카메라 선 <b>500 mm (엘레파츠)는 아직</b> — 300 mm 선만 있다. 300 mm는 파이 선반 자리까지 약 40 mm 모자람 (E5).",
 }
 
@@ -220,10 +220,14 @@ def step_page(s):
         parts.append('<div class="pc">%s<div class="pimg">%s</div><div class="pq">×%d</div><div class="pn">%s</div></div>' % (badge, part_img(pid), qty, p["name"]))
     txt = "".join("<li>%s</li>" % t for t in s["text"])
     # '!'로 시작하는 조심 = 12/2 판 '꼭 조심' (굵은 빨간 상자)
-    notes = "".join(('<div class="warn hot"><b>⚠ 꼭 조심</b> %s</div>' % w[1:]) if w.startswith("!") else ('<div class="warn"><b>조심</b> %s</div>' % w) for w in s["warns"]) + "".join('<div class="tip"><b>팁</b> %s</div>' % t for t in s["tips"])
+    def _w(w):
+        if w.startswith("@"): return '<div class="warn hot pm"><b>종이 판</b> %s</div>' % w[1:]
+        if w.startswith("!"): return '<div class="warn hot"><b>⚠ 꼭 조심</b> %s</div>' % w[1:]
+        return '<div class="warn"><b>조심</b> %s</div>' % w
+    notes = "".join(_w(w) for w in s["warns"]) + "".join('<div class="tip"><b>팁</b> %s</div>' % t for t in s["tips"])
     later = '<div class="later">나중 — 첫 시연엔 없어도 됨</div>' if s["later"] else ""
     ncol = 4 if len(parts) > 9 else 3
-    title = s["title"] + ('<span class="chg">12/2 바뀜</span>' if s.get("chg") else "")
+    title = s["title"] + ('<span class="chg pm">12/2 오후 · 종이 판</span>' if s.get("chg") == "pm" else '<span class="chg">12/2 바뀜</span>' if s.get("chg") else "")
     body = (header(s["id"], title, s["place"], col, SEC[s["sec"]][0]) +
             '<div class="sgrid"><div class="sleft"><div class="simg"><img src="r/S_%s.png">%s%s</div><div class="notes">%s</div></div>'
             '<div class="sside"><div class="pbox"><div class="pbt">이번에 필요한 것</div><div class="pgrid c%d">%s</div></div>'
@@ -252,8 +256,8 @@ def cover():
             '<li><b>준비</b> 보는 법 · 방향 · 공구 · 나사 1:1 · 기본 기술 · 부품 · 손볼 것</li>'
             '<li><b>A</b> 프레임</li><li><b>B</b> 데크 판과 전기 부품</li><li><b>C</b> 마킹실</li><li><b>D</b> XY 펜 장치</li>'
             '<li><b>E</b> 위판 · 카메라 · 파이</li><li><b>F</b> 선 연결</li><li><b>G</b> 나중 부품</li><li><b>H</b> 마지막 점검</li>'
-            '<li><b>부록</b> 217 판 구멍 1:1 도안</li></ol></div>'
-            '<div class="cnew">12/2 판 — 12/1까지 도착한 부품을 반영 (센서 쉴드 1장 · 학교 XY 판 5장 아직 · 카메라 선 300 mm). 바뀐 쪽에는 파란 <span class="chg" style="margin:0">12/2 바뀜</span>, 꼭 지킬 것은 굵은 빨간 상자.</div>'
+            '<li><b>부록</b> 217 판 구멍 1:1 도안 · <b style="color:#e65100">종이박스 판 5장 1:1 도안</b></li></ol></div>'
+            '<div class="cnew">12/2 판 — 12/1까지 도착한 부품을 반영 (센서 쉴드 1장 · 학교 XY 판 5장 아직 · 카메라 선 300 mm). 바뀐 쪽에는 파란 <span class="chg" style="margin:0">12/2 바뀜</span>, 꼭 지킬 것은 굵은 빨간 상자. <b>오후: XY 판 5장은 종이박스로 임시</b> — 주황 <span class="chg pm" style="margin:0">12/2 오후 · 종이 판</span> 표시 (D0 · 부록 2).</div>'
             '<p class="cmeta">2026-12-02 판 (처음 판 2026-11-24) · 이승준 (Claude와 정리)<br>기준 설계: 승준 PC FreeCAD <code>D5g_full_SJ1123_플라스틱판_NEMA17</code> — XY 모터 NEMA17 팬케이크, 판 6장 플라스틱 (11/23 최종). '
             '그림은 모두 이 CAD에서 그대로 찍었다. 부품 수는 「부품 분류표」 (11/23)와 맞춤.</p></div>'
             '<div class="cr"><img src="r/X_cover.png"></div></div>')
@@ -265,7 +269,7 @@ def readfirst():
             ("A 프레임", "ok", "오늘", "프로파일 610 × 4 · 320 × 21 · 156 × 1, 브래킷 56, M5 × 8, 스프링너트 M5 — 다 옴. 먼저 개수 세기"),
             ("B 데크 · 전기", "ok", "오늘", "센서 쉴드는 실습실 1장 → <b>UNO ②에만</b> (B2)"),
             ("C 마킹실", "ok", "오늘", "220 컵받침만 찾아보기 — 없으면 C11만 건너뜀"),
-            ("D XY 펜 장치", "half", "일부만", "학교 프린트 <b>YA · YB · YM · XN · SV</b> 아직 → <b>D1 · D2 · D3 · D5 · D6</b>만. D4 (SV)부터는 판 받고"),
+            ("D XY 펜 장치", "ok", "종이 판", "<span class=\"pmtag\">12/2 오후</span>학교 프린트 5장 대신 <b>종이박스 판</b> (D0 · 부록 2 도안) → 오늘 다 함. 판이 오면 바꿈"),
             ("E 위판 · 카메라 · 파이", "ok", "오늘", "카메라 선 500 mm 아직 → 300 mm는 짧음 (E2 · E5)"),
             ("F 선 연결", "half", "서현과", "쉴드 1장이라 배선이 조금 바뀜 (F1 · F2) — <b>서현 확인 전엔 전원 X</b>"),
             ("G 나중", "gr", "—", "통로 관 110 · 172 · 174, 펌프걸이 144b는 아직 안 삼"),
@@ -275,7 +279,7 @@ def readfirst():
            "<b>드라이버 보드 ARD200928이 왔다</b> → 원래대로 보드에 DRV8825를 꽂는다 (D16). 11/30에 적은 '브레드보드에 직접 배선'은 안 씀.",
            "<b>100 µF 콘덴서</b> (40개 옴) — 보드 VMOT 옆에 큰 원통 콘덴서가 없으면 VMOT–GND에 하나 (긴 다리 = +). 서현 확인 (F1).",
            "<b>스프링너트 M4</b> — 봉지 라벨이 '30시리즈용'. 2020 홈에 들어가는지 먼저 끼워 본다 (D14).",
-           "<b>학교 프린트 XY 판 5장</b> — 학교에 PETG가 없어 PLA로 뽑기로 했고 아직 못 받음 → D장은 일부만.",
+           "<b>학교 프린트 XY 판 5장</b> — 아직 못 받음 → <span class=\"pmtag\">12/2 오후</span><b>종이박스로 임시 판</b> (D0, 맨 뒤 부록 2의 1:1 도안). 학교 판이 오면 바꿈.",
            "<b>카메라 선</b> — 디바이스마트 300 mm만 옴. 엘레파츠 500 mm는 아직 (E2 · E5).",
            "<b>케이블타이</b> — 안 샀음 (아이씨뱅큐 품절 뒤 '근처에서'로 남음) → 다이소 등에서.",
            "<b>220 컵받침</b> — 아크릴 주문에 넣었지만 도착 확인이 안 됨 (C11)."]
@@ -296,6 +300,28 @@ def readfirst():
             '<code>docs/00_새채팅_인수인계_2026-11-30.md</code>. 쉴드 1장 배선은 11/30 정리한 안 (가능성 높음 — 서현 확인).</p></div>'
             '<div><h3>바뀐 것 (11/24 판 → 오늘)</h3><ol class="rfl">%s</ol></div>'
             '<div><h3 style="color:#b71c1c">꼭 조심할 것</h3><ol class="must">%s</ol></div></div>') % (t, "".join("<li>%s</li>" % c for c in chg), m)
+    page(body)
+
+def cardboard_page():
+    col = SEC["D"][1]
+    title = '종이박스 판 5장 만들기<span class="chg pm">12/2 오후 · 종이 판</span>'
+    steps_ = ["맨 뒤 <b>부록 2 '종이박스 판 1:1 도안'</b>을 <b>실제 크기 (100 %)</b>로 뽑고, 100 mm 자를 자로 재서 맞는지 본다.",
+              "박스 고르기: 골판지 <b>한 겹, 두께 3 mm 쯤</b> (택배 박스 대부분). 5 mm처럼 두꺼운 박스 · 젖은 박스는 쓰지 않는다 — 나사 길이가 판 3 mm 기준.",
+              "도안을 판마다 오려 박스에 딱풀로 붙인다. 골 (주름) 방향은 판의 <b>긴 쪽과 나란히</b>. 붙인 종이는 떼지 않는다 (그 면 = 도안 면).",
+              "쇠자를 대고 커터칼로 바깥 선을 <b>여러 번 얕게</b> 자른다. 빗금 친 곳 (YA Ø9.2 · YM Ø22.7 · XN Ø10.7 · SV 네모 창)은 칼로 오려 낸다.",
+              "작은 구멍: 빨간 십자 가운데를 송곳이나 드라이버 끝으로 뚫는다. 나사를 돌려 넣으면서 넓어진다.",
+              "(있으면) 구멍 둘레와 판 가장자리에 순간접착제를 조금 — 종이에 스며들어 단단해진다. 다 마른 뒤 조립.",
+              "그다음은 설명서 순서 그대로 (D1 → D17), 판만 종이. 다른 점은 주황 상자: D4 · D7 · D8 · D9 · D10 · D13."]
+    warns_ = ["나사는 종이가 <b>살짝 눌릴 때까지만</b> — 세게 조이면 찢어진다. 접시머리 (YA · YB · YM)는 와셔 없이 머리가 종이에 묻힐 만큼.",
+              "XN의 T8 너트 플랜지는 종이에 나사산이 안 생기므로 <b>M3 × 12 + 와셔 + M3 너트</b> (D8).",
+              "모터를 처음 돌리기 전에 빔과 캐리지를 <b>손으로 끝에서 끝까지</b> 밀어 본다. 빡빡하면 판 나사를 조금 풀었다 다시. 처음 켤 때는 서현과 같이, 걸리는 소리가 나면 바로 끈다.",
+              "칼질은 쇠자를 대고, 다른 손은 칼날 반대쪽, 두꺼운 박스나 커팅 매트 위에서.",
+              "임시 판이다 — 학교 프린트가 오면 D4 · D7 ~ D11의 판만 바꾼다 (나머지는 그대로)."]
+    body = (header("D0", title, "작업대", col, SEC["D"][0]) +
+            '<div class="cb"><div><img src="r/T_cardboard_tpl.png"><div class="cap">부록 2 도안 (축소 그림 — 인쇄는 맨 뒤 쪽을 100 %로)</div></div>'
+            '<div><ol>' + "".join("<li>%s</li>" % t for t in steps_) + '</ol>' +
+            "".join('<div class="warn hot pm"><b>종이 판</b> %s</div>' % w for w in warns_) +
+            '<div class="tip"><b>팁</b> 5장 만드는 데 대략 40분. 도안을 두 장 뽑아 두면 하나 망쳐도 바로 다시.</div></div></div>')
     page(body)
 
 def howto():
@@ -321,6 +347,7 @@ def howto():
               '<div class="lgi"><div class="warn mini"><b>조심</b></div><div>틀리면 부서지거나 다시 풀어야 하는 것</div></div>'
               '<div class="lgi"><div class="tip mini"><b>팁</b></div><div>알면 쉬워지는 것</div></div>'
               '<div class="lgi"><div class="warn hot mini"><b>⚠ 꼭 조심</b></div><div>12/2 판에서 더 세게 표시한 것 — 어기면 부품이 타거나 깨짐</div></div>'
+              '<div class="lgi"><div class="warn hot pm mini"><b>종이 판</b></div><div>12/2 오후 — XY 판 5장을 종이박스로 할 때 다른 점</div></div>'
               '<div class="lgi"><div class="later mini">나중</div><div>첫 시연엔 없어도 되는 단계 (G장)</div></div></div>') % arrow((10, 20), (110, 20), "#e53935", 8)
     body = (header("준비", "이 설명서 보는 법 · 방향 약속", "", "#37474f") +
             '<div class="two"><div><h3>그림 읽는 법</h3>%s'
@@ -566,7 +593,8 @@ def final_check():
             '<h3>전기 확인 (어댑터 빼고)</h3><ul class="chk"><li>퓨즈 5 A가 꽂혀 있다.</li><li>비상 정지를 누르면 와고 12 V가 끊긴다 (멀티미터 통전).</li>'
             '<li>XL4015 ① 5.0 V · ② 7.4 V로 맞춰 놓았다 (F1).</li><li>DRV8825 방향 · 모터 선 4가닥 확인 (사진 → 서현).</li>'
             '<li><b>12/2</b> 실습실 쉴드 V 줄 ↔ 브레드보드 + 줄: 멀티미터 통전 <b>없음</b> (이어져 있으면 안 됨).</li>'
-            '<li><b>12/2</b> 100 µF 콘덴서 (넣었으면) 띠 쪽이 GND · 서보 빨강이 쉴드 V에 꽂혀 있지 않음.</li></ul></div>'
+            '<li><b>12/2</b> 100 µF 콘덴서 (넣었으면) 띠 쪽이 GND · 서보 빨강이 쉴드 V에 꽂혀 있지 않음.</li>'
+            '<li><span class="pmtag">종이 판</span> 모터 켜기 전, 빔 (X)과 캐리지 (Y)를 손으로 끝에서 끝까지 밀어 걸림 없음.</li></ul></div>'
             '<div><h3>처음 켜기 (서현과 같이)</h3><ol class="stxt"><li>한 사람은 <b>비상 정지 위에 손</b>.</li>'
             '<li>파이 → UNO 두 개 USB, 펌웨어 trap_motion <b>v0.4</b> (100 걸음/mm) · trap_doors 올리기 (서현).</li>'
             '<li>12 V를 넣고 냄새·소리 이상하면 바로 비상 정지.</li><li>원점 찾기 → 1 mm 명령으로 실제 이동 재기 (서현 튜닝표).</li>'
@@ -601,6 +629,8 @@ def build():
     cover(); readfirst(); howto(); tools(); onetoone(); skills(); parts_pages(); prep()
     for sec in "ABCDE":
         section_page(sec)
+        if sec == "D":
+            cardboard_page()
         for s in steps:
             if s["sec"] == sec:
                 step_page(s)
