@@ -223,12 +223,13 @@ def step_page(s):
     def _w(w):
         if w.startswith("@"): return '<div class="warn hot pm"><b>종이 판</b> %s</div>' % w[1:]
         if w.startswith("#"): return '<div class="warn hot nut"><b>너트 미리</b> %s</div>' % w[1:]
+        if w.startswith("%"): return '<div class="warn hot fun"><b>깔때기</b> %s</div>' % w[1:]
         if w.startswith("!"): return '<div class="warn hot"><b>⚠ 꼭 조심</b> %s</div>' % w[1:]
         return '<div class="warn"><b>조심</b> %s</div>' % w
     notes = "".join(_w(w) for w in s["warns"]) + "".join('<div class="tip"><b>팁</b> %s</div>' % t for t in s["tips"])
     later = '<div class="later">나중 — 첫 시연엔 없어도 됨</div>' if s["later"] else ""
     ncol = 4 if len(parts) > 9 else 3
-    title = s["title"] + ('<span class="chg pm">12/2 오후 · 종이 판</span>' if s.get("chg") == "pm" else '<span class="chg nut">12/2 · 너트 미리 넣기</span>' if s.get("chg") == "nut" else '<span class="chg">12/2 바뀜</span>' if s.get("chg") else "")
+    title = s["title"] + ('<span class="chg pm">12/2 오후 · 종이 판</span>' if s.get("chg") == "pm" else '<span class="chg nut">12/2 · 너트 미리 넣기</span>' if s.get("chg") == "nut" else '<span class="chg fun">12/2 저녁 · 깔때기</span>' if s.get("chg") == "fun" else '<span class="chg">12/2 바뀜</span>' if s.get("chg") else "")
     body = (header(s["id"], title, s["place"], col, SEC[s["sec"]][0]) +
             '<div class="sgrid"><div class="sleft"><div class="simg"><img src="r/S_%s.png">%s%s</div><div class="notes">%s</div></div>'
             '<div class="sside"><div class="pbox"><div class="pbt">이번에 필요한 것</div><div class="pgrid c%d">%s</div></div>'
@@ -258,7 +259,7 @@ def cover():
             '<li><b>A</b> 프레임</li><li><b>B</b> 데크 판과 전기 부품</li><li><b>C</b> 마킹실</li><li><b>D</b> XY 펜 장치</li>'
             '<li><b>E</b> 위판 · 카메라 · 파이</li><li><b>F</b> 선 연결</li><li><b>G</b> 나중 부품</li><li><b>H</b> 마지막 점검</li>'
             '<li><b>부록</b> 217 판 구멍 1:1 도안 · <b style="color:#e65100">종이박스 판 5장 1:1 도안</b></li></ol></div>'
-            '<div class="cnew">12/2 판 — 12/1까지 도착한 부품을 반영 (센서 쉴드 1장 · 학교 XY 판 5장 아직 · 카메라 선 300 mm). 바뀐 쪽에는 파란 <span class="chg" style="margin:0">12/2 바뀜</span>, 꼭 지킬 것은 굵은 빨간 상자. <b>오후: XY 판 5장은 종이박스로 임시</b> — 주황 <span class="chg pm" style="margin:0">12/2 오후 · 종이 판</span> 표시 (D0 · 부록 2).</div>'
+            '<div class="cnew">12/2 판 — 12/1까지 도착한 부품을 반영 (센서 쉴드 1장 · 학교 XY 판 5장 아직 · 카메라 선 300 mm). 바뀐 쪽에는 파란 <span class="chg" style="margin:0">12/2 바뀜</span>, 꼭 지킬 것은 굵은 빨간 상자. <b>오후: XY 판 5장은 종이박스로 임시</b> — 주황 <span class="chg pm" style="margin:0">12/2 오후 · 종이 판</span> 표시 (D0 · 부록 2). <b>저녁: 스프링너트 미리 넣기 (A0)</b> — 보라 <span class="chg nut" style="margin:0">12/2 · 너트 미리 넣기</span>, <b>입구 깔때기 데크 밑 (G1 · G2)</b> — 청록 <span class="chg fun" style="margin:0">12/2 저녁 · 깔때기</span>.</div>'
             '<p class="cmeta">2026-12-02 판 (처음 판 2026-11-24) · 이승준 (Claude와 정리)<br>기준 설계: 승준 PC FreeCAD <code>D5g_full_SJ1123_플라스틱판_NEMA17</code> — XY 모터 NEMA17 팬케이크, 판 6장 플라스틱 (11/23 최종). '
             '그림은 모두 이 CAD에서 그대로 찍었다. 부품 수는 「부품 분류표」 (11/23)와 맞춤.</p></div>'
             '<div class="cr"><img src="r/X_cover.png"></div></div>')
@@ -267,7 +268,7 @@ def cover():
 
 def readfirst():
     rows = [("준비 (손볼 것)", "ok", "오늘", "217 판 구멍 4개 · T8 너트 줄질 — 재료 다 옴 (D장 전에)"),
-            ("A 프레임", "ok", "오늘", "프로파일 610 × 4 · 320 × 21 · 156 × 1, 브래킷 56, M5 × 8, 스프링너트 M5 — 다 옴. 먼저 개수 세기"),
+            ("A 프레임", "ok", "오늘", "<span class=\"nuttag\">저녁</span>스프링너트는 <b>막대 끝에서 밀어 넣는</b> 식 → <b>A0</b> 먼저 (붙이기 전에 미리)"),
             ("B 데크 · 전기", "ok", "오늘", "센서 쉴드는 실습실 1장 → <b>UNO ②에만</b> (B2)"),
             ("C 마킹실", "ok", "오늘", "220 컵받침만 찾아보기 — 없으면 C11만 건너뜀"),
             ("D XY 펜 장치", "ok", "종이 판", "<span class=\"pmtag\">12/2 오후</span>학교 프린트 5장 대신 <b>종이박스 판</b> (D0 · 부록 2 도안) → 오늘 다 함. 판이 오면 바꿈"),
@@ -283,7 +284,9 @@ def readfirst():
            "<b>학교 프린트 XY 판 5장</b> — 아직 못 받음 → <span class=\"pmtag\">12/2 오후</span><b>종이박스로 임시 판</b> (D0, 맨 뒤 부록 2의 1:1 도안). 학교 판이 오면 바꿈.",
            "<b>카메라 선</b> — 디바이스마트 300 mm만 옴. 엘레파츠 500 mm는 아직 (E2 · E5).",
            "<b>케이블타이</b> — 안 샀음 (아이씨뱅큐 품절 뒤 '근처에서'로 남음) → 다이소 등에서.",
-           "<b>220 컵받침</b> — 아크릴 주문에 넣었지만 도착 확인이 안 됨 (C11)."]
+           "<b>220 컵받침</b> — 아크릴 주문에 넣었지만 도착 확인이 안 됨 (C11).",
+           "<span class=\"nuttag\">저녁</span><b>스프링너트</b> — 끝에서 밀어 넣는 식 (설명서의 '90° 돌리기'는 틀렸음) → 막대를 붙이기 전에 미리: 브래킷 · T자 브래킷 20 · 나중 부품 28 + M4 2 (A0 · N0 ~ N4).",
+           "<span class=\"funtag\">저녁</span><b>입구 깔때기 111</b> — 데크 위가 아니라 <b>데크 밑, 트랩 링 위</b> (칼라 102 대신 틈을 막음). 입구 관 110은 약 15 mm 길게 — 실측 (G1 · G2)."]
     must = [("top", "<b>전원은 맨 마지막.</b> 조립하는 동안 12 V 어댑터 · 파이 어댑터는 콘센트에서 빼 둔다."),
             ("top", "<b>XL4015 2개</b>는 출력선을 잇기 전에 멀티미터로 ① <b>5.0 V</b> ② <b>7.4 V</b>. 처음엔 몇 V가 나올지 모른다 — 그대로 이으면 서보 · UNO가 탄다 (F1)."),
             ("top", "<b>mightyZAP은 7.4 V만</b> (XL4015 ②). 5 V · 12 V에 잇지 않는다."),
@@ -376,6 +379,30 @@ def nut_page():
             '<div class="np"><div>%s</div><div>%s<p class="rfnote">합계 M5 %d개 (+ 예비 %d) · M4 %d개 (+ 예비 1). 산 개수: M5 152 · M4 4. 면 이름은 3쪽 \'방향\' 그대로: 앞 = Y 모터 · 드라이버 보드 쪽, 왼쪽 = 비상 정지 버튼 쪽, 위 = 하늘 쪽. '
             '근거: FreeCAD 모델의 너트 자리 (data/objects.json → nut_preload.py) — 단계별 개수가 설명서 부품 상자와 같음.</p></div></div>') % (tabs[0], tabs[1], tot[0], tot[1], tot[2])
     page(body)
+
+EXTRA_CSS = []
+
+def nut_pages():
+    """12/2 저녁 — 산 스프링너트는 막대 끝에서 밀어 넣는 식. A장 앞에: 규칙 + T자 브래킷 너트 (CAD 캡처) + 나중 부품 너트 카드 (mount_booklet)."""
+    import sys
+    me = sys.modules[__name__]
+    import nut_manual as NM, frame_booklet as FB, mount_booklet as MB
+    for m in (NM, FB, MB):
+        m.B = me
+    me.steps_by_id = {s["id"]: s for s in steps}
+    rules = ["산 스프링너트 (네모 몸통 + 스프링 판)는 <b>막대 끝에서 홈으로 밀어 넣는</b> 식. 홈 앞에서 넣고 돌리는 식이 아니다.",
+             "가로 막대 (320)는 프레임에 붙이면 양 끝이 막혀 <b>더는 못 넣는다</b> — 빠뜨리면 그 막대를 빼야 한다. 기둥 (610)은 위 끝이 열려 있지만 이미 조인 너트는 못 지나간다.",
+             "<b>① 모서리 브래킷 너트</b> — 막대 끝끼리 만나는 곳. 막대를 끼우기 직전에 그 끝에서 넣는다 (A1 ~ A3 글대로).",
+             "<b>② T자 브래킷 너트 20개</b> — 가로대가 다른 막대 <b>가운데</b>에 붙는 곳. 받는 막대의 <b>안쪽 면</b>에 들어가므로 <b>받는 막대를 붙이기 전에</b> (오른쪽 그림 · 표).",
+             "<b>③ 나중 부품 너트 28개 + M4 2개</b> — 3D 프린트 판 (XY 덩어리 SK08 · 마킹실 상자) · 전자부품 판 (데크 판 · 드라이버 받침 · 파이 선반 · 위판) · 비상 정지 · X 원점 팔 · 217 모터판. 다음 쪽 카드대로 (+1 예비).",
+             "XY 판 5장 (YA · YB · YM · XN · SV)은 스프링너트를 안 쓴다. M4 너트 (라벨 '30시리즈용')는 A3 전에 오른쪽 · 갠트리 막대 끝에서 하나 밀어 넣어 본다."]
+    body = (header("A0", '스프링너트는 막대 끝에서 밀어 넣는다 — 미리 넣을 것 3가지<span class="chg nut">12/2 · 너트 미리 넣기</span>', "작업대", SEC["A"][1],
+                   "A1을 하기 전에 이 쪽과 다음 5쪽을 본다") +
+            '<div class="a0"><ol class="nrules">%s</ol><div><img class="a0img" src="r/T_tbracket.png"></div></div>' % "".join("<li>%s</li>" % x for x in rules))
+    page(body, "step")
+    MB.make_pages("N", photo=False)
+    EXTRA_CSS.append(MB.EXTRA + ".a0 { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4mm; align-items: start; } .a0img { width: 100%; max-height: 160mm; object-fit: contain; }")
+
 
 def cardboard_page():
     col = SEC["D"][1]
@@ -491,7 +518,7 @@ def onetoone():
 
 def skills():
     items = [
-        ("스프링너트 넣기", '2020 막대 홈에 너트를 비스듬히 넣고 렌치 끝으로 눌러 <b>90° 돌리면</b> 스프링이 홈 안에서 너트를 잡는다. 볼트 넣기 전에 너트를 구멍 밑으로 밀어 맞춘다.', "sn"),
+        ("스프링너트 넣기 <span class=\"chg nut\">12/2</span>", '막대 <b>끝에서</b> 홈으로 밀어 넣는다 (스프링 판 = 홈 바닥 쪽, 나사 구멍 = 바깥). 홈 앞에서 넣고 돌리는 식이 <b>아니다</b> → 막대를 붙이기 전에 미리 (A0). 볼트 넣기 전에 너트를 구멍 밑으로 밀어 맞춘다.', "sn"),
         ("L 브래킷", '브래킷 구멍 ↔ 스프링너트를 맞추고 볼트를 손으로 2~3바퀴 → 막대 위치를 맞춘 뒤 조인다. 브래킷은 두 막대가 만나는 <b>안쪽 모서리</b>.', "lb"),
         ("손으로 먼저, 마지막에 꽉", '볼트는 처음엔 손으로만. 한 덩어리 모양이 다 맞으면 <b>대각선 순서</b>로 조금씩 꽉.', ""),
         ("태핑 나사 (3D 프린트)", '구멍 (Ø2.5)에 똑바로 세워 천천히. 멈추면 끝 — 더 돌리면 플라스틱 나사산이 뭉개진다.', ""),
@@ -500,11 +527,15 @@ def skills():
         ("폼 양면테이프", '붙일 곳을 알코올로 닦고 → 붙이고 → 10초 꾹 누른다. 나중에 떼기 쉽게 한쪽 끝을 접어 둔다.', ""),
         ("아크릴 · 프린트 판", '와셔 받치기, 세게 조이지 않기, 나사 고정제 (록타이트) 쓰지 않기. 플라스틱은 시간이 지나면 조금 눌리니 <b>시연 전날 한 번 더 조이기</b>.', ""),
     ]
-    snsvg = ('<svg viewBox="0 0 60 34" style="width:62mm;height:35mm"><path d="M5,4 h50 v26 h-50 z" fill="#d6d9de" stroke="#555" stroke-width="0.5"/>'
-             '<path d="M22,4 h16 v6 h5 v10 h-26 v-10 h5 z" fill="white" stroke="#555" stroke-width="0.5"/>'
-             '<rect x="21" y="12" width="18" height="5" rx="1" fill="#9aa1ab" stroke="#333" stroke-width="0.4"/>'
-             '<circle cx="30" cy="20" r="1.6" fill="#555"/><text x="30" y="32.5" font-size="3.2" text-anchor="middle">2020 홈 자른 면 — 너트가 홈 안에서 돌아 걸림</text>'
-             '<path d="M44,9 a6,6 0 1 1 -2,-4" fill="none" stroke="#e53935" stroke-width="0.9"/><polygon points="42,3 45.5,6 41,7" fill="#e53935"/></svg>')
+    snsvg = ('<svg viewBox="0 0 60 30" style="width:62mm;height:31mm"><defs><marker id="sah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a1b9a"/></marker></defs>'
+             '<rect x="18" y="6" width="40" height="12" fill="#cfd8dc" stroke="#546e7a" stroke-width="0.4"/>'
+             '<rect x="18" y="9.5" width="40" height="5" fill="#eceff1" stroke="#90a4ae" stroke-width="0.3" stroke-dasharray="1 0.7"/>'
+             '<rect x="3" y="10" width="7" height="4" rx="0.5" fill="#9e9e9e" stroke="#424242" stroke-width="0.4"/>'
+             '<path d="M2 10 Q6.5 6.5 11 10" fill="none" stroke="#6a1b9a" stroke-width="0.8"/>'
+             '<path d="M11.5 12 H21" stroke="#6a1b9a" stroke-width="1" marker-end="url(#sah)"/>'
+             '<text x="38" y="4" font-size="2.8" text-anchor="middle" fill="#37474f">2020 막대 — 홈 (속이 빈 길)</text>'
+             '<text x="30" y="24" font-size="3" text-anchor="middle" fill="#4a148c" font-weight="700">막대 끝에서 밀어 넣기</text>'
+             '<text x="30" y="28.5" font-size="2.6" text-anchor="middle" fill="#b71c1c">✕ 홈 앞에서 넣고 90° 돌리기 — 이 너트는 안 됨</text></svg>')
     cards = []
     for t, d, k in items:
         extra = snsvg if k == "sn" else (('<img class="sk" src="r/T_lbr.png">') if k == "lb" else "")
@@ -595,7 +626,7 @@ def prep():
             '<li><b>M4 접시머리 머리 지름</b> ≤ 8.4 mm — 앞쪽 1:1 원에 대 보기 (YB 혀 쪽 2개에 씀).</li>'
             '<li><b>모터 나사 길이</b>: 모터 앞면부터 끝까지 X 155 · Y 132 mm. Y가 <b>131 mm보다 짧으면</b> 서현에게 (펌웨어 Y 끝을 +17로). 길면 괜찮음.</li>'
             '<li><b>T8 너트 구멍 간격</b>: XN · CP 판 구멍에 대 보고 맞는지 (XN은 받은 뒤).</li>'
-            '<li><b style="color:#b71c1c">스프링너트 M4 (라벨 \'30시리즈용\')</b> · M5 하나씩: 2020 홈에 넣고 90° 돌려 걸리는지 (D14 · A장).</li>'
+            '<li><b style="color:#b71c1c">스프링너트 M4 (라벨 \'30시리즈용\')</b> · M5 하나씩: 막대 <b>끝에서</b> 2020 홈에 밀어 넣어 보기 (A3 전).</li>'
             '<li><b>모터 앞 나사 구멍 깊이</b>: M3 나사가 바닥에 닿지 않는 길이 (판 3 mm + 구멍 깊이보다 짧게).</li></ol></div>'
             '</div>') % nut_file_svg()
     page(body)
@@ -692,6 +723,7 @@ def sources():
             '<li>XY 변경 (217 판 바깥 면, 접시머리, YB 혀, 줄질 2곳, 나사 M4 · M3): <code>design/2026-11-23_승준_XY마킹부_설계변경_설명.pdf</code>, <code>docs/2026-11-23_승준_XY모터_NEMA17_팬케이크_변경.md</code>.</li>'
             '<li>선 연결: <code>design/2026-11-17_회로_배선표_서현.md</code> (11/17 판 — 모터만 NEMA17로 바뀜, 핀은 같음).</li>'
             '<li>CAD에 없는 것 (실물 보고 정함): UNO 기둥 아래 고정 방식 (암-암/수-암), 게이트 송·수신 위아래, 혼 각도, 모터 앞 나사 길이, M4 접시 머리 지름, T8 너트 구멍 간격.</li>'
+            '<li><b>12/2 저녁</b>: 스프링너트 자리 = FreeCAD 모델의 너트 자리 (<code>data/objects.json</code> → <code>nut_preload.py</code>, 단계별 개수 = 부품 상자), T자 브래킷 그림 = FreeCAD 캡처 (원본 저장 안 함), 받은 너트 모양 = 도착 사진 (디바이스마트 12530574). 입구 깔때기를 데크 밑에 두는 것 = 승준 실물 시험 (12/2 20시) · AI 검토 — 서현 확인.</li>'
             '<li><b>12/2 판</b> (도착 반영): <code>purchase/부품정리_2026-11-18.xlsx</code> \'12-01 도착\' · \'11-29 도착\' · \'구매목록\' · \'주문제작\' 시트, <code>purchase/도착사진/</code>, <code>docs/00_새채팅_인수인계_2026-11-30.md</code> (실습실 쉴드 1장 · ARD200928), <code>design/2026-11-17_회로_배선표_서현.md</code> (100 µF · P10 · P11). 쉴드를 UNO ②에 꽂는 것과 서보 전원을 브레드보드로 나누는 것은 AI 판단 — 서현 확인.</li>'
             '<li>시간 어림 · 조립 순서는 Claude 판단 (CAD에서 나사 머리·드라이버가 닿는 순서를 보고 정함) — 실물에서 더 쉬운 순서가 있으면 바꿔도 됨.</li></ul>')
     page(body)
@@ -705,7 +737,7 @@ def build():
     for sec in "ABCDE":
         section_page(sec)
         if sec == "A":
-            nut_page()
+            nut_pages()
         if sec == "D":
             cardboard_page()
         for s in steps:
@@ -723,7 +755,7 @@ def build():
             step_page(s)
     final_check()
     sources()
-    doc = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>말벌 자동 마킹 트랩 조립 설명서</title><style>%s</style></head><body>%s</body></html>' % (CSS, "".join(PAGES))
+    doc = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>말벌 자동 마킹 트랩 조립 설명서</title><style>%s\n%s</style></head><body>%s</body></html>' % (CSS, "\n".join(EXTRA_CSS), "".join(PAGES))
     open(os.path.join(BASE, "manual.html"), "w", encoding="utf-8").write(doc)
     print("pages", PAGE_NO[0])
 

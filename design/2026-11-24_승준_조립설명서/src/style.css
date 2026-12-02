@@ -179,3 +179,9 @@ img.sk { height: 30mm; display: block; margin: 2mm auto 0; }
 .np .m4 { color: #b71c1c; font-weight: 800; }
 .nphow { font-size: 8.2pt; line-height: 1.32; margin: 0 0 1.5mm; padding-left: 4.5mm; }
 .nphow li { margin-bottom: 0.6mm; }
+/* 12/2 저녁 — 입구 깔때기 데크 밑 (청록) */
+.chg.fun { background: #00838f; }
+.warn.hot.fun { background: #e0f7fa; border-color: #00838f; border-left-color: #00838f; }
+.warn.hot.fun b { color: #006064; }
+.warn.hot.fun > b:first-child { color: #fff; background: #00838f; }
+.funtag { display: inline-block; font-size: 7.5pt; font-weight: 800; color: #fff; background: #00838f; padding: 0 1.4mm; border-radius: 0.8mm; margin-right: 1mm; }

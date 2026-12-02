@@ -77,8 +77,8 @@ def card(no, when, p):
         no, NM.pname(p), when, ("M5 %d개" % n5) if n5 else "", (" M4 %d개" % n4) if n4 else ""))
     return '<div class="fc">%s%s%s</div>' % (head, "".join(s), ('<div class="fnote">%s</div>' % note) if note else "")
 
-def intro():
-    PHOTO = ('<img class="nphoto" src="r/T_springnut.png">' if os.path.exists(os.path.join(B.R, "T_springnut.png")) and "--no-photo" not in sys.argv else "")
+def intro(num="P0", photo=True):
+    PHOTO = ('<img class="nphoto" src="r/T_springnut.png">' if photo and os.path.exists(os.path.join(B.R, "T_springnut.png")) and "--no-photo" not in sys.argv else "")
     rows = []
     for i, (when, p) in enumerate(LIST):
         lay, _, _ = FB.faces4(p)
@@ -95,8 +95,8 @@ def intro():
              "나중 부품 = <b>3D 프린트 판</b> (XY 판 덩어리를 받치는 SK08 · 마킹실 상자) · <b>전자부품 판</b> (데크 판 · 드라이버 받침 · 파이 선반 · 위판) · 비상 정지 · X 원점 팔 · 217 X 모터판 (M4).",
              "XY 판 5장 (YA · YB · YM · XN · SV) 자체는 스프링너트를 안 쓴다.",
              "카드의 띠 아래 숫자 = 막대 끝에서 너트 가운데까지 mm (대략 자리)."]
-    body = (B.header("P0", '나중 부품 너트만 — 막대 붙이기 전에<span class="chg nut">12/2 · 나중 부품 너트</span>', "작업대", B.SEC["A"][1],
-                     "프로파일 연결 (브래킷)은 승준이 직접 · 이 별책은 나중에 3D 프린트 판 · 전자부품을 달 너트만") +
+    body = (B.header(num, '나중 부품 너트 — 막대 붙이기 전에<span class="chg nut">12/2 · 너트 미리 넣기</span>', "작업대", B.SEC["A"][1],
+                     "나중에 3D 프린트 판 · 전자부품 판을 프레임을 안 풀고 달기 위한 스프링너트 (브래킷 너트는 따로)") +
             '<div class="p0"><div><ol class="nrules">%s</ol><div class="nsum">합계: M5 %d개 (+ 예비 1개씩) · M4 %d개 (+1) — 막대 %d개</div>%s</div><div>%s</div></div>') % (
             "".join("<li>%s</li>" % x for x in rules), tot5, tot4, len(LIST), PHOTO, t)
     B.page(body, "step")
@@ -112,16 +112,19 @@ EXTRA = FB.EXTRA + """
 .nphoto { width: 60%; margin-top: 2mm; border-radius: 1.5mm; }
 """
 
-if __name__ == "__main__":
-    B.steps_by_id = {s["id"]: s for s in B.steps}
-    intro()
+def make_pages(prefix="P", photo=True):
+    intro(prefix + "0", photo)
     per = 3
     for k in range(0, len(LIST), per):
         chunk = LIST[k:k + per]
-        body = (B.header("P%d" % (k // per + 1), '나중 부품 너트 — 막대별 (%d/%d)<span class="chg nut">12/2 · 나중 부품 너트</span>' % (k // per + 1, (len(LIST) + per - 1) // per),
+        body = (B.header("%s%d" % (prefix, k // per + 1), '나중 부품 너트 — 막대별 (%d/%d)<span class="chg nut">12/2 · 너트 미리 넣기</span>' % (k // per + 1, (len(LIST) + per - 1) // per),
                          "작업대", B.SEC["A"][1], "주황 = 나중 부품 너트 · 빨강 = M4 · 브래킷 너트는 안 그림") +
                 "".join(card(k + i + 1, w, p) for i, (w, p) in enumerate(chunk)))
         B.page(body, "step")
+
+if __name__ == "__main__":
+    B.steps_by_id = {s["id"]: s for s in B.steps}
+    make_pages("P")
     doc = ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>나중 부품 너트</title><style>%s\n%s</style></head><body>%s</body></html>'
            % (B.CSS, EXTRA, "".join(B.PAGES)))
     open(sys.argv[1], "w", encoding="utf-8").write(doc)
