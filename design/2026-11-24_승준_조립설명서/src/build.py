@@ -222,12 +222,13 @@ def step_page(s):
     # '!'로 시작하는 조심 = 12/2 판 '꼭 조심' (굵은 빨간 상자)
     def _w(w):
         if w.startswith("@"): return '<div class="warn hot pm"><b>종이 판</b> %s</div>' % w[1:]
+        if w.startswith("#"): return '<div class="warn hot nut"><b>너트 미리</b> %s</div>' % w[1:]
         if w.startswith("!"): return '<div class="warn hot"><b>⚠ 꼭 조심</b> %s</div>' % w[1:]
         return '<div class="warn"><b>조심</b> %s</div>' % w
     notes = "".join(_w(w) for w in s["warns"]) + "".join('<div class="tip"><b>팁</b> %s</div>' % t for t in s["tips"])
     later = '<div class="later">나중 — 첫 시연엔 없어도 됨</div>' if s["later"] else ""
     ncol = 4 if len(parts) > 9 else 3
-    title = s["title"] + ('<span class="chg pm">12/2 오후 · 종이 판</span>' if s.get("chg") == "pm" else '<span class="chg">12/2 바뀜</span>' if s.get("chg") else "")
+    title = s["title"] + ('<span class="chg pm">12/2 오후 · 종이 판</span>' if s.get("chg") == "pm" else '<span class="chg nut">12/2 · 너트 미리 넣기</span>' if s.get("chg") == "nut" else '<span class="chg">12/2 바뀜</span>' if s.get("chg") else "")
     body = (header(s["id"], title, s["place"], col, SEC[s["sec"]][0]) +
             '<div class="sgrid"><div class="sleft"><div class="simg"><img src="r/S_%s.png">%s%s</div><div class="notes">%s</div></div>'
             '<div class="sside"><div class="pbox"><div class="pbt">이번에 필요한 것</div><div class="pgrid c%d">%s</div></div>'
