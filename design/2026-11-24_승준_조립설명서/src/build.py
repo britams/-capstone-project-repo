@@ -302,6 +302,80 @@ def readfirst():
             '<div><h3 style="color:#b71c1c">꼭 조심할 것</h3><ol class="must">%s</ol></div></div>') % (t, "".join("<li>%s</li>" % c for c in chg), m)
     page(body)
 
+def nut_page():
+    """12/2 — 산 스프링너트는 홈 끝에서 밀어 넣는 식 → 막대를 붙이기 전에 미리 넣을 개수 (data/nut_preload.json, nut_preload.py가 CAD에서 셈)."""
+    rows = json.load(open(os.path.join(BASE, "data", "nut_preload.json"), encoding="utf-8"))
+    LV = {"0": "바닥", "deck": "데크 높이", "gantry": "갠트리 높이", "top": "맨 위"}
+    SD = {"xm170": "앞", "xp170": "뒤", "ym170": "왼쪽", "yp170": "오른쪽"}
+    def pname(p):
+        if p.startswith("P100a_post_"): return {"1": "앞 왼쪽 기둥", "2": "앞 오른쪽 기둥", "3": "뒤 오른쪽 기둥", "4": "뒤 왼쪽 기둥"}[p[-1]] + " (610)"
+        if p.startswith("P100b_rail_"):
+            _, _, lv, sd = p.split("_"); return "%s · %s 막대" % (SD[sd], LV[lv])
+        if p.startswith("P100c_cross_"):
+            _, _, lv, sd = p.split("_"); return "%s 가로대 (%s쪽)" % ("데크" if lv == "deck" else "위", "앞" if sd == "ym80" else "뒤")
+        if p == "P100d_gantry_rail_xm18": return "가운데 갠트리 레일 (100d)"
+        return "세운 막대 156"
+    def fname(p, f):
+        base = {"z+": "위", "z-": "아래", "y-": "앞", "y+": "뒤", "x-": "왼쪽", "x+": "오른쪽"}[f]
+        inner = None
+        if p.startswith("P100b_rail_"):
+            sd = p.split("_")[-1]
+            inner = {"xm170": "y+", "xp170": "y-", "ym170": "x+", "yp170": "x-"}[sd]
+            if f[0] == inner[0]: return base + (" (안쪽)" if f == inner else " (바깥)")
+        if p.startswith("P100a_post_"): return base + " (안쪽)"
+        return base
+    USE = {"A1": "브래킷", "A2": "브래킷", "A3": "브래킷", "A4": "데크 가로대 브래킷 (A4)", "A5": "가운데 레일 브래킷 (A5)", "E1": "위 가로대 브래킷 (E1)",
+           "B1": "데크 판 (B1)", "B5": "비상 정지 판 (B5)", "C1": "세운 막대 브래킷 (C1)", "C3": "마킹실 상자 (C3)", "D13": "SK08 · XY 덩어리 (D13)",
+           "D14": "217 모터판 (D14)", "D15": "X 원점 팔 (D15)", "D16": "드라이버 받침 (D16)", "E3": "위판 (E3)", "E5": "파이 선반 (E5)", "G": "펌프 걸이 (G · 나중)"}
+    BRK = ("A1", "A2", "A3")
+    from collections import OrderedDict
+    prof = OrderedDict()
+    for r in rows:
+        prof.setdefault(r["prof"], OrderedDict()).setdefault(r["face"], []).append((r["step"], r["kind"]))
+    ORDER = [("A1 전 — 앞 사다리", ["P100a_post_1", "P100a_post_2", "P100b_rail_0_xm170", "P100b_rail_deck_xm170", "P100b_rail_gantry_xm170", "P100b_rail_top_xm170"]),
+             ("A2 전 — 뒤 사다리", ["P100a_post_4", "P100a_post_3", "P100b_rail_0_xp170", "P100b_rail_deck_xp170", "P100b_rail_gantry_xp170", "P100b_rail_top_xp170"]),
+             ("A3 전 — 옆 막대 8개", ["P100b_rail_0_ym170", "P100b_rail_deck_ym170", "P100b_rail_gantry_ym170", "P100b_rail_top_ym170",
+                                   "P100b_rail_0_yp170", "P100b_rail_deck_yp170", "P100b_rail_gantry_yp170", "P100b_rail_top_yp170"]),
+             ("A4 전 — 데크 가로대", ["P100c_cross_deck_ym80", "P100c_cross_deck_yp80"]),
+             ("A5 전 — 가운데 갠트리 레일", ["P100d_gantry_rail_xm18"]),
+             ("E1 전 — 위 가로대", ["P100c_cross_top_ym80", "P100c_cross_top_yp80"]),
+             ("C1 전 — 세운 막대 156", ["V3_P07"])]
+    tot = [0, 0, 0]
+    def row(p):
+        cells = []; n = 0
+        for f, uses in sorted(prof[p].items(), key=lambda kv: "zyx".index(kv[0][0]) * 2 + (kv[0][1] == "-")):
+            from collections import Counter
+            c = Counter(uses); parts = []; mount = False; m4 = False
+            for (st, kind), k in c.items():
+                if kind == "M4": m4 = True; parts.append('<span class="m4">M4 너트 %d</span> %s' % (k, USE[st]))
+                else:
+                    parts.append(("%d " % k) + (USE[st] if st not in BRK else "브래킷"))
+                    if st not in BRK + ("A4", "A5", "E1"): mount = True
+                n += k if kind != "M4" else 0
+                tot[2] += k if kind == "M4" else 0
+            sp = ' <span class="sp">+1 예비</span>' if (mount or m4) else ""
+            tot[1] += 1 if mount else 0   # M4 예비는 따로 (+1)
+            cells.append("<b>%s</b> %s%s" % (fname(p, f), " · ".join(parts), sp))
+        tot[0] += n
+        return '<tr><td>%s</td><td>%s</td><td class="n">%d</td></tr>' % (pname(p), ' <span style="color:#9e9e9e">|</span> '.join(cells), n)
+    halves = [ORDER[:2], ORDER[2:]]
+    tabs = []
+    for h in halves:
+        t = '<table><tr><th style="width:30%">막대</th><th>면 · 개수 · 쓰는 곳</th><th style="width:9%">M5</th></tr>'
+        for g, ps in h:
+            t += '<tr class="g"><td colspan="3">%s</td></tr>' % g + "".join(row(p) for p in ps)
+        tabs.append(t + "</table>")
+    how = ["산 스프링너트 (네모 몸통 + 스프링 판)는 <b>막대 끝에서 홈으로 밀어 넣는</b> 식이다. 홈 앞에서 넣고 돌리는 식이 아니다.",
+           "가로 막대 (320)는 프레임에 붙으면 양 끝이 막혀 <b>더는 못 넣는다</b> — 빠뜨리면 그 막대를 빼야 한다. 그래서 붙이기 전에 표의 개수를 <b>모든 면에</b> 넣는다.",
+           "스프링 판이 홈 안쪽 (바닥), 나사 구멍이 바깥. 세면서 넣고 대략 자리로 밀어 둔다 — 같은 면 너트끼리는 서로 지나가지 못한다.",
+           "남는 너트 (예비)는 걸리지 않게 막대 가운데로 밀어 둔다. 기둥 (610)은 위 끝이 열려 있어 나중에도 넣을 수 있지만, 이미 조인 너트는 못 지나간다.",
+           "<span class=\"m4\">오른쪽 · 갠트리 높이 막대의 오른쪽 (바깥) 면은 M4 너트</span> (217 모터판) — 끝에서 밀어 넣어 보고 안 들어가면 멈추고 서현에게 (A3 전에)."]
+    body = (header("A0", '스프링너트 미리 넣기 — 막대마다 면별 개수<span class="chg nut">12/2 · 너트 미리 넣기</span>', "작업대", SEC["A"][1], SEC["A"][0]) +
+            '<ol class="nphow">' + "".join("<li>%s</li>" % x for x in how) + '</ol>' +
+            '<div class="np"><div>%s</div><div>%s<p class="rfnote">합계 M5 %d개 (+ 예비 %d) · M4 %d개 (+ 예비 1). 산 개수: M5 152 · M4 4. 면 이름은 3쪽 \'방향\' 그대로: 앞 = Y 모터 · 드라이버 보드 쪽, 왼쪽 = 비상 정지 버튼 쪽, 위 = 하늘 쪽. '
+            '근거: FreeCAD 모델의 너트 자리 (data/objects.json → nut_preload.py) — 단계별 개수가 설명서 부품 상자와 같음.</p></div></div>') % (tabs[0], tabs[1], tot[0], tot[1], tot[2])
+    page(body)
+
 def cardboard_page():
     col = SEC["D"][1]
     title = '종이박스 판 5장 만들기<span class="chg pm">12/2 오후 · 종이 판</span>'
@@ -629,6 +703,8 @@ def build():
     cover(); readfirst(); howto(); tools(); onetoone(); skills(); parts_pages(); prep()
     for sec in "ABCDE":
         section_page(sec)
+        if sec == "A":
+            nut_page()
         if sec == "D":
             cardboard_page()
         for s in steps:

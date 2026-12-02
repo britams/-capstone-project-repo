@@ -1,0 +1,1479 @@
+[
+{
+"prof": "P100b_rail_0_xm170",
+"face": "z+",
+"step": "A1",
+"kind": "corner",
+"c": [
+-148.0,
+-170.0,
+17.2
+]
+},
+{
+"prof": "P100a_post_1",
+"face": "x+",
+"step": "A1",
+"kind": "corner",
+"c": [
+-162.8,
+-170.0,
+32.0
+]
+},
+{
+"prof": "P100b_rail_0_ym170",
+"face": "z+",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+-148.0,
+17.2
+]
+},
+{
+"prof": "P100a_post_1",
+"face": "y+",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+-162.8,
+32.0
+]
+},
+{
+"prof": "P100b_rail_0_xm170",
+"face": "z+",
+"step": "A1",
+"kind": "corner",
+"c": [
+148.0,
+-170.0,
+17.2
+]
+},
+{
+"prof": "P100a_post_2",
+"face": "x-",
+"step": "A1",
+"kind": "corner",
+"c": [
+162.8,
+-170.0,
+32.0
+]
+},
+{
+"prof": "P100b_rail_0_yp170",
+"face": "z+",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+-148.0,
+17.2
+]
+},
+{
+"prof": "P100a_post_2",
+"face": "y+",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+-162.8,
+32.0
+]
+},
+{
+"prof": "P100b_rail_0_xp170",
+"face": "z+",
+"step": "A2",
+"kind": "corner",
+"c": [
+148.0,
+170.0,
+17.2
+]
+},
+{
+"prof": "P100a_post_3",
+"face": "x-",
+"step": "A2",
+"kind": "corner",
+"c": [
+162.8,
+170.0,
+32.0
+]
+},
+{
+"prof": "P100b_rail_0_yp170",
+"face": "z+",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+148.0,
+17.2
+]
+},
+{
+"prof": "P100a_post_3",
+"face": "y-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+162.8,
+32.0
+]
+},
+{
+"prof": "P100b_rail_0_xp170",
+"face": "z+",
+"step": "A2",
+"kind": "corner",
+"c": [
+-148.0,
+170.0,
+17.2
+]
+},
+{
+"prof": "P100a_post_4",
+"face": "x+",
+"step": "A2",
+"kind": "corner",
+"c": [
+-162.8,
+170.0,
+32.0
+]
+},
+{
+"prof": "P100b_rail_0_ym170",
+"face": "z+",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+148.0,
+17.2
+]
+},
+{
+"prof": "P100a_post_4",
+"face": "y-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+162.8,
+32.0
+]
+},
+{
+"prof": "P100b_rail_deck_xm170",
+"face": "z-",
+"step": "A1",
+"kind": "corner",
+"c": [
+-148.0,
+-170.0,
+182.8
+]
+},
+{
+"prof": "P100a_post_1",
+"face": "x+",
+"step": "A1",
+"kind": "corner",
+"c": [
+-162.8,
+-170.0,
+168.0
+]
+},
+{
+"prof": "P100b_rail_deck_ym170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+-148.0,
+182.8
+]
+},
+{
+"prof": "P100a_post_1",
+"face": "y+",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+-162.8,
+168.0
+]
+},
+{
+"prof": "P100b_rail_deck_xm170",
+"face": "z-",
+"step": "A1",
+"kind": "corner",
+"c": [
+148.0,
+-170.0,
+182.8
+]
+},
+{
+"prof": "P100a_post_2",
+"face": "x-",
+"step": "A1",
+"kind": "corner",
+"c": [
+162.8,
+-170.0,
+168.0
+]
+},
+{
+"prof": "P100b_rail_deck_yp170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+-148.0,
+182.8
+]
+},
+{
+"prof": "P100a_post_2",
+"face": "y+",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+-162.8,
+168.0
+]
+},
+{
+"prof": "P100b_rail_deck_xp170",
+"face": "z-",
+"step": "A2",
+"kind": "corner",
+"c": [
+148.0,
+170.0,
+182.8
+]
+},
+{
+"prof": "P100a_post_3",
+"face": "x-",
+"step": "A2",
+"kind": "corner",
+"c": [
+162.8,
+170.0,
+168.0
+]
+},
+{
+"prof": "P100b_rail_deck_yp170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+148.0,
+182.8
+]
+},
+{
+"prof": "P100a_post_3",
+"face": "y-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+162.8,
+168.0
+]
+},
+{
+"prof": "P100b_rail_deck_xp170",
+"face": "z-",
+"step": "A2",
+"kind": "corner",
+"c": [
+-148.0,
+170.0,
+182.8
+]
+},
+{
+"prof": "P100a_post_4",
+"face": "x+",
+"step": "A2",
+"kind": "corner",
+"c": [
+-162.8,
+170.0,
+168.0
+]
+},
+{
+"prof": "P100b_rail_deck_ym170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+148.0,
+182.8
+]
+},
+{
+"prof": "P100a_post_4",
+"face": "y-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+162.8,
+168.0
+]
+},
+{
+"prof": "P100a_post_1",
+"face": "x+",
+"step": "A1",
+"kind": "corner",
+"c": [
+-162.8,
+-170.0,
+428.0
+]
+},
+{
+"prof": "P100a_post_1",
+"face": "y+",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+-162.8,
+428.0
+]
+},
+{
+"prof": "P100a_post_2",
+"face": "x-",
+"step": "A1",
+"kind": "corner",
+"c": [
+162.8,
+-170.0,
+428.0
+]
+},
+{
+"prof": "P100a_post_2",
+"face": "y+",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+-162.8,
+428.0
+]
+},
+{
+"prof": "P100a_post_3",
+"face": "x-",
+"step": "A2",
+"kind": "corner",
+"c": [
+162.8,
+170.0,
+428.0
+]
+},
+{
+"prof": "P100a_post_3",
+"face": "y-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+162.8,
+428.0
+]
+},
+{
+"prof": "P100a_post_4",
+"face": "x+",
+"step": "A2",
+"kind": "corner",
+"c": [
+-162.8,
+170.0,
+428.0
+]
+},
+{
+"prof": "P100a_post_4",
+"face": "y-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+162.8,
+428.0
+]
+},
+{
+"prof": "P100b_rail_top_xm170",
+"face": "z-",
+"step": "A1",
+"kind": "corner",
+"c": [
+-148.0,
+-170.0,
+592.8
+]
+},
+{
+"prof": "P100a_post_1",
+"face": "x+",
+"step": "A1",
+"kind": "corner",
+"c": [
+-162.8,
+-170.0,
+578.0
+]
+},
+{
+"prof": "P100b_rail_top_ym170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+-148.0,
+592.8
+]
+},
+{
+"prof": "P100a_post_1",
+"face": "y+",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+-162.8,
+578.0
+]
+},
+{
+"prof": "P100b_rail_top_xm170",
+"face": "z-",
+"step": "A1",
+"kind": "corner",
+"c": [
+148.0,
+-170.0,
+592.8
+]
+},
+{
+"prof": "P100a_post_2",
+"face": "x-",
+"step": "A1",
+"kind": "corner",
+"c": [
+162.8,
+-170.0,
+578.0
+]
+},
+{
+"prof": "P100b_rail_top_yp170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+-148.0,
+592.8
+]
+},
+{
+"prof": "P100a_post_2",
+"face": "y+",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+-162.8,
+578.0
+]
+},
+{
+"prof": "P100b_rail_top_xp170",
+"face": "z-",
+"step": "A2",
+"kind": "corner",
+"c": [
+148.0,
+170.0,
+592.8
+]
+},
+{
+"prof": "P100a_post_3",
+"face": "x-",
+"step": "A2",
+"kind": "corner",
+"c": [
+162.8,
+170.0,
+578.0
+]
+},
+{
+"prof": "P100b_rail_top_yp170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+148.0,
+592.8
+]
+},
+{
+"prof": "P100a_post_3",
+"face": "y-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+162.8,
+578.0
+]
+},
+{
+"prof": "P100b_rail_top_xp170",
+"face": "z-",
+"step": "A2",
+"kind": "corner",
+"c": [
+-148.0,
+170.0,
+592.8
+]
+},
+{
+"prof": "P100a_post_4",
+"face": "x+",
+"step": "A2",
+"kind": "corner",
+"c": [
+-162.8,
+170.0,
+578.0
+]
+},
+{
+"prof": "P100b_rail_top_ym170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+148.0,
+592.8
+]
+},
+{
+"prof": "P100a_post_4",
+"face": "y-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+162.8,
+578.0
+]
+},
+{
+"prof": "P100b_rail_gantry_xm170",
+"face": "z-",
+"step": "A1",
+"kind": "corner",
+"c": [
+-148.0,
+-170.0,
+442.8
+]
+},
+{
+"prof": "P100b_rail_gantry_ym170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+-148.0,
+442.8
+]
+},
+{
+"prof": "P100b_rail_gantry_xm170",
+"face": "z-",
+"step": "A1",
+"kind": "corner",
+"c": [
+148.0,
+-170.0,
+442.8
+]
+},
+{
+"prof": "P100b_rail_gantry_yp170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+-148.0,
+442.8
+]
+},
+{
+"prof": "P100b_rail_gantry_xp170",
+"face": "z-",
+"step": "A2",
+"kind": "corner",
+"c": [
+148.0,
+170.0,
+442.8
+]
+},
+{
+"prof": "P100b_rail_gantry_yp170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+170.0,
+148.0,
+442.8
+]
+},
+{
+"prof": "P100b_rail_gantry_xp170",
+"face": "z-",
+"step": "A2",
+"kind": "corner",
+"c": [
+-148.0,
+170.0,
+442.8
+]
+},
+{
+"prof": "P100b_rail_gantry_ym170",
+"face": "z-",
+"step": "A3",
+"kind": "corner",
+"c": [
+-170.0,
+148.0,
+442.8
+]
+},
+{
+"prof": "P100c_cross_deck_ym80",
+"face": "y-",
+"step": "A4",
+"kind": "tee",
+"c": [
+-148.0,
+-87.2,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_ym170",
+"face": "x+",
+"step": "A4",
+"kind": "tee",
+"c": [
+-162.8,
+-102.0,
+190.0
+]
+},
+{
+"prof": "P100c_cross_deck_ym80",
+"face": "y+",
+"step": "A4",
+"kind": "tee",
+"c": [
+-148.0,
+-72.8,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_ym170",
+"face": "x+",
+"step": "A4",
+"kind": "tee",
+"c": [
+-162.8,
+-58.0,
+190.0
+]
+},
+{
+"prof": "P100c_cross_deck_ym80",
+"face": "y-",
+"step": "A4",
+"kind": "tee",
+"c": [
+148.0,
+-87.2,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_yp170",
+"face": "x-",
+"step": "A4",
+"kind": "tee",
+"c": [
+162.8,
+-102.0,
+190.0
+]
+},
+{
+"prof": "P100c_cross_deck_ym80",
+"face": "y+",
+"step": "A4",
+"kind": "tee",
+"c": [
+148.0,
+-72.8,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_yp170",
+"face": "x-",
+"step": "A4",
+"kind": "tee",
+"c": [
+162.8,
+-58.0,
+190.0
+]
+},
+{
+"prof": "P100c_cross_deck_yp80",
+"face": "y-",
+"step": "A4",
+"kind": "tee",
+"c": [
+-148.0,
+72.8,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_ym170",
+"face": "x+",
+"step": "A4",
+"kind": "tee",
+"c": [
+-162.8,
+58.0,
+190.0
+]
+},
+{
+"prof": "P100c_cross_deck_yp80",
+"face": "y+",
+"step": "A4",
+"kind": "tee",
+"c": [
+-148.0,
+87.2,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_ym170",
+"face": "x+",
+"step": "A4",
+"kind": "tee",
+"c": [
+-162.8,
+102.0,
+190.0
+]
+},
+{
+"prof": "P100c_cross_deck_yp80",
+"face": "y-",
+"step": "A4",
+"kind": "tee",
+"c": [
+148.0,
+72.8,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_yp170",
+"face": "x-",
+"step": "A4",
+"kind": "tee",
+"c": [
+162.8,
+58.0,
+190.0
+]
+},
+{
+"prof": "P100c_cross_deck_yp80",
+"face": "y+",
+"step": "A4",
+"kind": "tee",
+"c": [
+148.0,
+87.2,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_yp170",
+"face": "x-",
+"step": "A4",
+"kind": "tee",
+"c": [
+162.8,
+102.0,
+190.0
+]
+},
+{
+"prof": "P100c_cross_top_ym80",
+"face": "y-",
+"step": "E1",
+"kind": "tee",
+"c": [
+-148.0,
+-87.2,
+600.0
+]
+},
+{
+"prof": "P100b_rail_top_ym170",
+"face": "x+",
+"step": "E1",
+"kind": "tee",
+"c": [
+-162.8,
+-102.0,
+600.0
+]
+},
+{
+"prof": "P100c_cross_top_ym80",
+"face": "y+",
+"step": "E1",
+"kind": "tee",
+"c": [
+-148.0,
+-72.8,
+600.0
+]
+},
+{
+"prof": "P100b_rail_top_ym170",
+"face": "x+",
+"step": "E1",
+"kind": "tee",
+"c": [
+-162.8,
+-58.0,
+600.0
+]
+},
+{
+"prof": "P100c_cross_top_ym80",
+"face": "y-",
+"step": "E1",
+"kind": "tee",
+"c": [
+148.0,
+-87.2,
+600.0
+]
+},
+{
+"prof": "P100b_rail_top_yp170",
+"face": "x-",
+"step": "E1",
+"kind": "tee",
+"c": [
+162.8,
+-102.0,
+600.0
+]
+},
+{
+"prof": "P100c_cross_top_ym80",
+"face": "y+",
+"step": "E1",
+"kind": "tee",
+"c": [
+148.0,
+-72.8,
+600.0
+]
+},
+{
+"prof": "P100b_rail_top_yp170",
+"face": "x-",
+"step": "E1",
+"kind": "tee",
+"c": [
+162.8,
+-58.0,
+600.0
+]
+},
+{
+"prof": "P100c_cross_top_yp80",
+"face": "y-",
+"step": "E1",
+"kind": "tee",
+"c": [
+-148.0,
+72.8,
+600.0
+]
+},
+{
+"prof": "P100b_rail_top_ym170",
+"face": "x+",
+"step": "E1",
+"kind": "tee",
+"c": [
+-162.8,
+58.0,
+600.0
+]
+},
+{
+"prof": "P100c_cross_top_yp80",
+"face": "y+",
+"step": "E1",
+"kind": "tee",
+"c": [
+-148.0,
+87.2,
+600.0
+]
+},
+{
+"prof": "P100b_rail_top_ym170",
+"face": "x+",
+"step": "E1",
+"kind": "tee",
+"c": [
+-162.8,
+102.0,
+600.0
+]
+},
+{
+"prof": "P100c_cross_top_yp80",
+"face": "y-",
+"step": "E1",
+"kind": "tee",
+"c": [
+148.0,
+72.8,
+600.0
+]
+},
+{
+"prof": "P100b_rail_top_yp170",
+"face": "x-",
+"step": "E1",
+"kind": "tee",
+"c": [
+162.8,
+58.0,
+600.0
+]
+},
+{
+"prof": "P100c_cross_top_yp80",
+"face": "y+",
+"step": "E1",
+"kind": "tee",
+"c": [
+148.0,
+87.2,
+600.0
+]
+},
+{
+"prof": "P100b_rail_top_yp170",
+"face": "x-",
+"step": "E1",
+"kind": "tee",
+"c": [
+162.8,
+102.0,
+600.0
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "x-",
+"step": "A5",
+"kind": "tee",
+"c": [
+-25.2,
+-148.0,
+450.0
+]
+},
+{
+"prof": "P100b_rail_gantry_xm170",
+"face": "y+",
+"step": "A5",
+"kind": "tee",
+"c": [
+-40.0,
+-162.8,
+450.0
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "x+",
+"step": "A5",
+"kind": "tee",
+"c": [
+-10.8,
+-148.0,
+450.0
+]
+},
+{
+"prof": "P100b_rail_gantry_xm170",
+"face": "y+",
+"step": "A5",
+"kind": "tee",
+"c": [
+4.0,
+-162.8,
+450.0
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "x-",
+"step": "A5",
+"kind": "tee",
+"c": [
+-25.2,
+148.0,
+450.0
+]
+},
+{
+"prof": "P100b_rail_gantry_xp170",
+"face": "y-",
+"step": "A5",
+"kind": "tee",
+"c": [
+-40.0,
+162.8,
+450.0
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "x+",
+"step": "A5",
+"kind": "tee",
+"c": [
+-10.8,
+148.0,
+450.0
+]
+},
+{
+"prof": "P100b_rail_gantry_xp170",
+"face": "y-",
+"step": "A5",
+"kind": "tee",
+"c": [
+4.0,
+162.8,
+450.0
+]
+},
+{
+"prof": "P100c_cross_top_ym80",
+"face": "z+",
+"step": "E3",
+"kind": "parts",
+"c": [
+-60.0,
+-80.0,
+607.2
+]
+},
+{
+"prof": "P100c_cross_top_ym80",
+"face": "z+",
+"step": "E3",
+"kind": "parts",
+"c": [
+60.0,
+-80.0,
+607.2
+]
+},
+{
+"prof": "P100c_cross_top_yp80",
+"face": "z+",
+"step": "E3",
+"kind": "parts",
+"c": [
+-60.0,
+80.0,
+607.2
+]
+},
+{
+"prof": "P100c_cross_top_yp80",
+"face": "z+",
+"step": "E3",
+"kind": "parts",
+"c": [
+60.0,
+80.0,
+607.2
+]
+},
+{
+"prof": "P100c_cross_deck_ym80",
+"face": "z+",
+"step": "B1",
+"kind": "parts",
+"c": [
+-122.0,
+-80.0,
+197.2
+]
+},
+{
+"prof": "P100c_cross_deck_ym80",
+"face": "z+",
+"step": "B1",
+"kind": "parts",
+"c": [
+88.0,
+-80.0,
+197.2
+]
+},
+{
+"prof": "P100c_cross_deck_yp80",
+"face": "z+",
+"step": "B1",
+"kind": "parts",
+"c": [
+-50.0,
+80.0,
+197.2
+]
+},
+{
+"prof": "P100c_cross_deck_yp80",
+"face": "z+",
+"step": "B1",
+"kind": "parts",
+"c": [
+88.0,
+80.0,
+197.2
+]
+},
+{
+"prof": "P100c_cross_top_yp80",
+"face": "y-",
+"step": "E5",
+"kind": "parts",
+"c": [
+-105.0,
+72.8,
+600.0
+]
+},
+{
+"prof": "P100c_cross_top_yp80",
+"face": "y-",
+"step": "E5",
+"kind": "parts",
+"c": [
+-60.0,
+72.8,
+600.0
+]
+},
+{
+"prof": "P100b_rail_deck_ym170",
+"face": "x-",
+"step": "B5",
+"kind": "parts",
+"c": [
+-177.2,
+15.0,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_ym170",
+"face": "x-",
+"step": "B5",
+"kind": "parts",
+"c": [
+-177.2,
+-15.0,
+190.0
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "z+",
+"step": "D13",
+"kind": "D13",
+"c": [
+-18.0,
+-86.0,
+456.0
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "z+",
+"step": "D13",
+"kind": "D13",
+"c": [
+-18.0,
+-54.0,
+456.0
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "z+",
+"step": "D13",
+"kind": "D13",
+"c": [
+-18.0,
+56.0,
+456.0
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "z+",
+"step": "D13",
+"kind": "D13",
+"c": [
+-18.0,
+88.0,
+456.0
+]
+},
+{
+"prof": "P100b_rail_gantry_yp170",
+"face": "z+",
+"step": "D13",
+"kind": "D13",
+"c": [
+170.0,
+-86.0,
+456.0
+]
+},
+{
+"prof": "P100b_rail_gantry_yp170",
+"face": "z+",
+"step": "D13",
+"kind": "D13",
+"c": [
+170.0,
+-54.0,
+456.0
+]
+},
+{
+"prof": "P100b_rail_gantry_yp170",
+"face": "z+",
+"step": "D13",
+"kind": "D13",
+"c": [
+170.0,
+56.0,
+456.0
+]
+},
+{
+"prof": "P100b_rail_gantry_yp170",
+"face": "z+",
+"step": "D13",
+"kind": "D13",
+"c": [
+170.0,
+88.0,
+456.0
+]
+},
+{
+"prof": "P100b_rail_gantry_xm170",
+"face": "z+",
+"step": "D15",
+"kind": "D15",
+"c": [
+27.0,
+-170.0,
+456.0
+]
+},
+{
+"prof": "P100b_rail_gantry_xm170",
+"face": "z+",
+"step": "D15",
+"kind": "D15",
+"c": [
+39.0,
+-170.0,
+456.0
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "z+",
+"step": "D16",
+"kind": "D16",
+"c": [
+-18.0,
+-146.0,
+457.2
+]
+},
+{
+"prof": "P100d_gantry_rail_xm18",
+"face": "z+",
+"step": "D16",
+"kind": "D16",
+"c": [
+-18.0,
+-102.0,
+457.2
+]
+},
+{
+"prof": "V3_P07",
+"face": "y+",
+"step": "C3",
+"kind": "C3",
+"c": [
+73.3,
+7.0,
+356.0
+]
+},
+{
+"prof": "V3_P07",
+"face": "y+",
+"step": "C3",
+"kind": "C3",
+"c": [
+73.3,
+7.0,
+345.0
+]
+},
+{
+"prof": "V3_P07",
+"face": "y-",
+"step": "C1",
+"kind": "C1",
+"c": [
+73.3,
+-7.2,
+221.0
+]
+},
+{
+"prof": "P100b_rail_deck_xp170",
+"face": "y+",
+"step": "G",
+"kind": "G",
+"c": [
+27.0,
+177.2,
+190.0
+]
+},
+{
+"prof": "P100b_rail_deck_xp170",
+"face": "y+",
+"step": "G",
+"kind": "G",
+"c": [
+125.0,
+177.2,
+190.0
+]
+},
+{
+"prof": "P100b_rail_gantry_yp170",
+"face": "x+",
+"step": "D14",
+"kind": "M4",
+"c": null
+},
+{
+"prof": "P100b_rail_gantry_yp170",
+"face": "x+",
+"step": "D14",
+"kind": "M4",
+"c": null
+}
+]

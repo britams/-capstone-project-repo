@@ -163,3 +163,19 @@ img.sk { height: 30mm; display: block; margin: 2mm auto 0; }
 .cb ol { margin: 0 0 1.5mm; padding-left: 5mm; font-size: 9.2pt; line-height: 1.38; }
 .cb .warn, .cb .tip { font-size: 8.8pt; }
 .cb ol li { margin-bottom: 1.2mm; }
+/* 12/2 — 스프링너트 미리 넣기 (보라) */
+.chg.nut { background: #6a1b9a; }
+.warn.hot.nut { background: #f3e5f5; border-color: #6a1b9a; border-left-color: #6a1b9a; }
+.warn.hot.nut b { color: #4a148c; }
+.warn.hot.nut > b:first-child { color: #fff; background: #6a1b9a; }
+.nuttag { display: inline-block; font-size: 7.5pt; font-weight: 800; color: #fff; background: #6a1b9a; padding: 0 1.4mm; border-radius: 0.8mm; margin-right: 1mm; }
+.np { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.np table { width: 100%; border-collapse: collapse; font-size: 7.6pt; }
+.np th, .np td { border: 0.2mm solid #cfd8dc; padding: 0.55mm 1.2mm; line-height: 1.25; vertical-align: top; }
+.np th { background: #ede7f6; text-align: left; }
+.np tr.g td { background: #6a1b9a; color: #fff; font-weight: 800; padding: 0.7mm 1.5mm; }
+.np td.n { text-align: center; font-weight: 800; white-space: nowrap; }
+.np .sp { color: #6a1b9a; font-weight: 800; }
+.np .m4 { color: #b71c1c; font-weight: 800; }
+.nphow { font-size: 8.2pt; line-height: 1.32; margin: 0 0 1.5mm; padding-left: 4.5mm; }
+.nphow li { margin-bottom: 0.6mm; }
