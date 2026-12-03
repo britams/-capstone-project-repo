@@ -1,4 +1,5 @@
-﻿// trap_motion.ino — UNO 1 (움직임): 바닥 F mightyZAP, 마커 X·Y 스텝 (DRV8825), 펜 서보, 원점 스위치 2 — v0.4
+﻿// trap_motion.ino — UNO 1 (움직임): 바닥 F mightyZAP, 마커 X·Y 스텝 (DRV8825), 펜 서보, 원점 스위치 2 — v0.4c
+// v0.4c (서현 Claude, CAP-AI-62, 2026-12-02): X·Y 핀을 X2 STEPPER 쉴드 인쇄대로 (X 5·4·8, Y 6·7·9). 명령·응답 그대로
 // v0.3 (서현 Claude, CAP-AI-62, 2026-11-17): X·Y를 28BYJ-48 코일 4선 → LM-NK1134 + DRV8825 STEP·DIR·EN (서현 11/17 13시 핀),
 //   1/4 스텝 400 걸음/mm (design/2026-11-16_XY_튜닝_체크리스트.md 3장), 스프링 146 서지 띠 거부 없앰 (11/14 mightyZAP으로 스프링 없음)
 // v0.4 (서현 Claude, CAP-AI-62, 2026-11-24): X·Y 모터 LM-NK1134 (리드 2) → NEMA17 + T8 리드 8 일체형 (승준 11/23, 내써팝)
@@ -16,8 +17,9 @@
 //   위치를 되읽지 못하므로 '도착'은 시간으로 셈 (F_UM_PER_MS — 미검증, 실측으로 맞춤). 힘 제한은 나중에 (지금은 거리로만).
 // 핀 (UNO 1 + 센서 쉴드 1, 10/18)
 //   F 바닥 승강 301 : D2 (mightyZAP PWM, 전원 7.4 V = XL4015 ②)   D3 D4 D5 예비
-//   X 마커 X   215 : D6 STEP · D7 DIR · D8 EN   → ARD200928 X (DRV8825, EN LOW = 켬)
-//   Y 마커 Y   209 : D9 STEP · D10 DIR · D11 EN → ARD200928 Y        D12 D13 예비
+//   X 마커 X   215 : D5 STEP · D4 DIR · D8 EN   → X2 STEPPER 쉴드 MOTOR-1 (DRV8825, EN LOW = 켬)
+//   Y 마커 Y   209 : D6 STEP · D7 DIR · D9 EN   → X2 STEPPER 쉴드 MOTOR-2        D10~D13 예비
+//   (12/2 서현: ARD200928 = YwRobot X2 STEPPER Driver Shield, UNO 위에 끼움 — 핀은 쉴드 인쇄대로. 그 전 D6~D11)
 //   PEN 펜 서보 205 : A0  (SG90, 전원 +5V_B)
 //   A1 A2 A3 예비 (11/14 누름 스위치·F 원점 스위치 없앰)
 //   원점 X / Y : A4 / A5  (VLT-SM006, INPUT_PULLUP, 눌리면 LOW [받고 확인])
@@ -120,8 +122,8 @@ struct Axis {
 
 Axis axes[3] = {
   {'F', {0, 0, 0},    A3, HOME_F_MM, 0, 0, HALF_US_DEFAULT, 0, 0.0f,   F_PRESS_MM, false, false, false, H_NONE, 0, 0, 0, false, 0},   // F: 스텝·스위치 안 씀
-  {'X', {6, 7, 8},    A4, HOME_X_MM, 0, 0, HALF_US_DEFAULT, 0, -18.0f, 20.0f, false, false, false, H_NONE, 0, 0, 0, false, 0},
-  {'Y', {9, 10, 11},  A5, HOME_Y_MM, 0, 0, HALF_US_DEFAULT, 0, -40.0f, 18.0f, false, false, false, H_NONE, 0, 0, 0, false, 0},
+  {'X', {5, 4, 8},    A4, HOME_X_MM, 0, 0, HALF_US_DEFAULT, 0, -18.0f, 20.0f, false, false, false, H_NONE, 0, 0, 0, false, 0},
+  {'Y', {6, 7, 9},    A5, HOME_Y_MM, 0, 0, HALF_US_DEFAULT, 0, -40.0f, 18.0f, false, false, false, H_NONE, 0, 0, 0, false, 0},
 };
 
 bool pressActive = false;

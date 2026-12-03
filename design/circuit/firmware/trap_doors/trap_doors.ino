@@ -445,7 +445,7 @@ void handle(char* cmd) {
 
 void setup() {
   Serial.begin(115200);
-  pinMode(PIN_RAIL, INPUT);
+  pinMode(PIN_RAIL, INPUT_PULLUP);   // 12/2 서현: 10 kΩ 레일 감지 선 없음 → 비워 두면 늘 1 (문 서보가 쉴드 V = UNO 5 V라 비상정지와 무관). 저항 오면 INPUT으로 되돌림
   pinMode(PIN_TOP, OUTPUT); analogWrite(PIN_TOP, 0);
   pinMode(PIN_BOT, OUTPUT); analogWrite(PIN_BOT, 0);
   pinMode(PIN_EMIT, OUTPUT); digitalWrite(PIN_EMIT, HIGH);
