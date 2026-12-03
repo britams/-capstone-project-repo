@@ -1582,3 +1582,12 @@
   - 레일 감지 10 kΩ 없음 → `trap_doors.ino` PIN_RAIL `INPUT_PULLUP` (선 없이 늘 1). 저항 오면 되돌림
   - 카메라 → Pi 5 J4 (CAM/DISP 0), 선은 Raspberry Pi 공식 500 mm로 보임. mightyZAP 바닥 원판은 정품 로드 끝 부속 위에 붙임 (머리 3~4 mm [추측] → 원판이 설계보다 약 1~1.6 mm 높음, F 누름 위치는 조립 후 실측으로)
   - 남은 것: 펌웨어 업로드 · 하나씩 시험, DRV8825 · 10 kΩ · 암-암 · 암-수 점퍼 · 점퍼 캡 주문 (승준), 펌프 납땜, 서보 혼 (각도 맞춘 뒤), LMK8UU 대체 부싱 출력 (승준 STL 확인: 25 × 25 × 24, 닫힌 메시)
+- **(12/3 21:00~12/4 05:16) 서현 시연 준비 — 모터 하나씩 → YOLO 재학습 → Z·카메라·XY 한 번에 (CAP-AI-63):**
+  - 서현 지시: "하나씩, 쉽게", **추정 금지** (DRV8825 또 탈 뻔 — Y 드라이버 고장을 EN 핀 탓으로 잘못 짚음, 쉴드 인쇄 확인 뒤 예비로 바꿔 해결), 빈 곳은 선택지로 물을 것
+  - UNO ① 시험 펌웨어 `design/circuit/firmware/motor_test/motor_test.ino`: 모터 선 짝은 빨–초 · 파–검 → 꽂는 순서 **빨 초 파 검**. x+·y+ = 모터에서 멀어짐. Z 6번(12 mm)이면 판이 격자에 닿음, **시연은 4번(8 mm)** (서현 결정)
+  - Pi 다시 구움 (핫스팟 2.4 GHz), Camera Module 3 J4, `rpicam-still` 시간초과 → 리본 다시 꽂아 해결. 카메라 렌즈–격자 약 15 cm → 펜 때문에 1.5 cm 올림
+  - 학습 사진 116장 (표본 3, 조명 섞음, 빈 격자 20) → 자동 라벨 108장 → Colab 재학습 2번 (2차: EPOCHS 200, FREEZE 0, mAP50 약 0.95~1.0) — 원래 VespAI는 격자 속 말벌을 crabro로 보고 쪼갬. 자세히 `vision/2026-12-04_격자말벌_재학습_시연_서현.md`
+  - 시연 프로그램 `vision/demo_1204/demo_hornet.py` (+ calib.json, 0_시연순서.txt): `py demo_hornet.py run` → Z 8 mm → 사진 → YOLO (점수 1등 네모) → Enter → XY 이동 → Enter → 원점·Z 내림. **두 자리에서 펜이 말벌 칸 근처로 감 [확실, 서현 확인]**. 보정 5점 평균 1.6 mm. XY 속도 HALF_US 500 (서현 "5배")
+  - 거친 것: ultralytics 설치, torchvision CPU판 → AI는 CPU로, SSH 열쇠 BOM (PowerShell) → Pi에서 지움
+  - 레포에 안 올림: 말벌 사진, 학습 zip, `best_hornet_v1.pt` (서현 PC `6_시연`, 구글 드라이브)
+  - 남은 것: 05:13 **MG90S 갑자기 돎** (UNO ② — 원인 미확인), 카메라·격자 건드리면 자르기·보정 다시, 마킹실·펜 홀더 재설계는 창종2, LMK8UU 교환
