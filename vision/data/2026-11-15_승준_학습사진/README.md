@@ -1,6 +1,7 @@
 # 승준 파인튜닝 학습 사진 v1~v3 (2026-11-15 촬영, 2026-12-04 업로드)
 
 작성: 이승준 (Claude와 정리, CAP-AI-SJ-69)
+이름 끝 `_SJ` = 승준 것 (서현 모델·데이터와 이름이 안 겹치게, 12/4 승준 지시)
 원본: 승준 PC `다운로드` 폴더의 Roboflow zip 3개 → 이름만 바꿔 그대로 올림 (md5 같음 [확실]).
 결과·해석: `vision/2026-11-15_VespAI_재학습_결과_승준.md`
 
@@ -11,9 +12,9 @@ Colab 노트북 `vision/scripts/VespAI_finetune.ipynb`에 그대로 쓸 수 있�
 ## 들어 있는 것 [확실 — zip 안 data.yaml·라벨 파일 세어 봄]
 | 파일 | Roboflow 원래 이름 | 사진 (train · valid · test) | 말벌 네모 | 빈 사진 | 원본 영상 |
 |---|---|---|---|---|---|
-| `v1_흰종이_173장.zip` | My First Project v1 | 173 (121 · 35 · 17) | 147 | 26 | `WIN_20261115_13_06_56_Pro.mp4` |
-| `v2_흰종이_격자_294장.zip` | My First Project v2 | 294 (206 · 59 · 29) | 351 | 66 | 위 영상 173장 (= v1 사진 전부) + `WIN_20261115_14_52_54_Pro.mp4` 121장 |
-| `v3_철망_155장.zip` | ss v1 | 155 (109 · 31 · 15) | 170 | 45 | `WIN_20261115_15_59_05_Pro.mp4` 하나 |
+| `v1_흰종이_173장_SJ.zip` | My First Project v1 | 173 (121 · 35 · 17) | 147 | 26 | `WIN_20261115_13_06_56_Pro.mp4` |
+| `v2_흰종이_격자_294장_SJ.zip` | My First Project v2 | 294 (206 · 59 · 29) | 351 | 66 | 위 영상 173장 (= v1 사진 전부) + `WIN_20261115_14_52_54_Pro.mp4` 121장 |
+| `v3_철망_155장_SJ.zip` | ss v1 | 155 (109 · 31 · 15) | 170 | 45 | `WIN_20261115_15_59_05_Pro.mp4` 하나 |
 
 - 형식: YOLOv5 PyTorch (Roboflow 내보내기), **클래스 1개 `velutina`** (`nc: 1`). 서현 12/4 데이터 (`vision/scripts/grid_autolabel/4_make_dataset.py`)도 `velutina` 하나라 이름이 같음
 - 크기: 전부 **512 × 512로 늘려 맞춤 (Roboflow 'Stretch')** → 가로로 긴 웹캠 화면을 정사각형으로 눌러서 말벌이 실제보다 홀쭉함. 늘리기 말고 다른 변형 (augmentation)은 없음
